@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sesión 2 — El Viaje del Delfín Azul 🐬</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --naranja: #FF6B35; --amarillo: #FFD93D; --verde: #6BCB77;
+    --azul: #4D96FF; --rosa: #FF6B9D; --morado: #C77DFF;
+    --cian: #00C9FF; --rojo: #FF4757; --fondo: #FFF8EE; --texto: #2D2D2D;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito', sans-serif; background: var(--fondo); color: var(--texto); min-height: 100vh; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0;
+    background-image: radial-gradient(circle at 10% 20%, rgba(77,150,255,0.08) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(0,201,255,0.08) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(107,203,119,0.06) 0%, transparent 50%);
+    pointer-events: none; z-index: 0; }
+  .contenedor { max-width: 880px; margin: 0 auto; padding: 24px 20px 80px; position: relative; z-index: 1; }
+
+  /* HEADER */
+  .header { text-align: center; margin-bottom: 26px; animation: bajar 0.6s ease both; }
+  .header h1 { font-family: 'Baloo 2', cursive; font-size: clamp(1.8rem,6vw,3rem); font-weight: 800;
+    background: linear-gradient(135deg, var(--azul), var(--cian), var(--verde));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.2; }
+  .header p { font-size: 1rem; color: #666; margin-top: 6px; font-weight: 700; }
+  .emoji-fila { font-size: 1.7rem; letter-spacing: 4px; margin-top: 7px; animation: pulso 2s infinite; }
+
+  /* PROGRESO */
+  .progreso-wrap { background: #fff; border-radius: 22px; padding: 13px 20px; margin-bottom: 18px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.07); display: flex; align-items: center; gap: 13px; }
+  .progreso-wrap > span { font-weight: 900; font-size: 0.88rem; color: var(--azul); white-space: nowrap; }
+  .barra-fondo { flex: 1; height: 17px; background: #E0F0FF; border-radius: 20px; overflow: hidden; }
+  .barra-relleno { height: 100%; background: linear-gradient(90deg, var(--azul), var(--cian)); border-radius: 20px; width: 0%; transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1); }
+  .estrellas-total { font-size: 1.1rem; font-weight: 900; color: var(--amarillo); text-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+
+  /* MINI NAV */
+  .mini-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; justify-content: center; }
+  .mini-btn { width: 36px; height: 36px; border-radius: 50%; border: 3px solid #E0E0FF; background: white;
+    font-weight: 900; font-size: 0.82rem; cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; color: #aaa; }
+  .mini-btn.hecha { background: var(--verde); border-color: var(--verde); color: white; }
+  .mini-btn.actual { background: var(--azul); border-color: var(--azul); color: white; transform: scale(1.15); }
+
+  /* TARJETA ACTIVIDAD */
+  .actividad { background: #fff; border-radius: 26px; padding: 28px 24px; margin-bottom: 20px;
+    box-shadow: 0 6px 28px rgba(0,0,0,0.08); border-left: 8px solid var(--azul);
+    display: none; animation: aparecer 0.45s ease both; position: relative; overflow: hidden; }
+  .actividad::after { content: ''; position: absolute; top: -30px; right: -30px; width: 110px; height: 110px; border-radius: 50%; opacity: 0.06; }
+  .actividad.activa { display: block; }
+  .actividad.color-naranja { border-color: var(--naranja); } .actividad.color-naranja::after { background: var(--naranja); }
+  .actividad.color-verde   { border-color: var(--verde); }   .actividad.color-verde::after   { background: var(--verde); }
+  .actividad.color-rosa    { border-color: var(--rosa); }    .actividad.color-rosa::after    { background: var(--rosa); }
+  .actividad.color-morado  { border-color: var(--morado); }  .actividad.color-morado::after  { background: var(--morado); }
+  .actividad.color-amarillo{ border-color: var(--amarillo); } .actividad.color-amarillo::after{ background: var(--amarillo); }
+  .actividad.color-cian    { border-color: var(--cian); }    .actividad.color-cian::after    { background: var(--cian); }
+
+  .etiqueta-actividad { display: inline-flex; align-items: center; gap: 5px; font-size: 0.73rem; font-weight: 900;
+    text-transform: uppercase; letter-spacing: 1.4px; padding: 4px 13px; border-radius: 50px; margin-bottom: 11px; color: white; }
+  .etiqueta-actividad.naranja { background: var(--naranja); }
+  .etiqueta-actividad.verde   { background: var(--verde); }
+  .etiqueta-actividad.rosa    { background: var(--rosa); }
+  .etiqueta-actividad.morado  { background: var(--morado); }
+  .etiqueta-actividad.azul    { background: var(--azul); }
+  .etiqueta-actividad.cian    { background: var(--cian); color: #1a1a1a; }
+  .etiqueta-actividad.amarillo{ background: var(--amarillo); color: #1a1a1a; }
+
+  .actividad h2 { font-family: 'Baloo 2', cursive; font-size: 1.5rem; font-weight: 800; margin-bottom: 9px; line-height: 1.25; }
+  .instruccion { background: var(--fondo); border-radius: 13px; padding: 12px 16px; margin-bottom: 16px; font-size: 0.98rem; font-weight: 700; line-height: 1.6; border: 2px dashed #E8D5B0; }
+  .tiempo-badge { display: inline-flex; align-items: center; gap: 5px; background: #E0F0FF; color: var(--azul); font-weight: 900; font-size: 0.8rem; padding: 3px 11px; border-radius: 50px; margin-bottom: 13px; }
+
+  /* TEXTO LEER */
+  .texto-leer { font-size: 1.15rem; line-height: 2.1; letter-spacing: 0.04em; word-spacing: 0.15em;
+    background: #E8F7FF; border-radius: 17px; padding: 19px 21px; margin-bottom: 16px; border: 2px solid var(--cian); color: #1a1a1a; }
+  .texto-leer strong { color: var(--azul); background: rgba(77,150,255,0.1); border-radius: 4px; padding: 0 3px; }
+
+  /* OPCIONES */
+  .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 16px; }
+  .opcion { background: #F8F8FF; border: 3px solid #E0E0FF; border-radius: 15px; padding: 13px; font-size: 0.95rem;
+    font-weight: 700; cursor: pointer; transition: all 0.2s; text-align: left; display: flex; align-items: center; gap: 8px; font-family: 'Nunito', sans-serif; }
+  .opcion:hover { transform: translateY(-2px); border-color: var(--azul); background: #EEF4FF; }
+  .opcion.correcta { background: #E8F5E9; border-color: var(--verde); color: #2E7D32; animation: celebrar 0.4s ease; }
+  .opcion.incorrecta { background: #FFF3E0; border-color: var(--naranja); }
+  .opcion.deshabilitada { pointer-events: none; opacity: 0.6; }
+  .opcion .letra { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.88rem; flex-shrink: 0; color: white; }
+
+  /* CHIPS */
+  .palabras-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 11px; min-height: 52px; background: #E0F0FF; border-radius: 13px; padding: 11px; border: 2px dashed var(--azul); }
+  .zona-respuesta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; min-height: 52px; background: #F0FFF4; border-radius: 13px; padding: 11px; border: 2px dashed var(--verde); }
+  .palabra-chip { background: white; border: 3px solid var(--azul); border-radius: 10px; padding: 6px 13px; font-weight: 800; font-size: 0.94rem; cursor: pointer; transition: all 0.15s; font-family: 'Nunito', sans-serif; user-select: none; }
+  .palabra-chip:hover { transform: scale(1.05); background: #EEF4FF; }
+  .palabra-chip.enzona { border-color: var(--verde); background: #E8F5E9; }
+
+  /* MOVIMIENTO */
+  .tarjeta-movimiento { text-align: center; padding: 24px; background: linear-gradient(135deg,#E0F7FF,#E0FFE8); border-radius: 20px; margin-bottom: 16px; }
+  .emoji-grande { font-size: 4rem; display: block; margin-bottom: 9px; animation: rebotar 1s infinite; }
+  .tarjeta-movimiento h3 { font-family: 'Baloo 2', cursive; font-size: 1.3rem; font-weight: 800; color: var(--azul); margin-bottom: 5px; }
+  .tarjeta-movimiento p { font-size: 0.97rem; font-weight: 700; color: #555; }
+
+  /* VISUAL */
+  .visual-box { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .visual-item { flex: 1; min-width: 100px; background: white; border-radius: 16px; padding: 14px; text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.07); border: 3px solid transparent; cursor: pointer; transition: all 0.2s; }
+  .visual-item:hover { transform: translateY(-3px); }
+  .visual-item .icon { font-size: 2.6rem; display: block; margin-bottom: 6px; }
+  .visual-item .label { font-weight: 800; font-size: 0.9rem; }
+  .visual-item.seleccionado { border-color: var(--verde); background: #E8F5E9; }
+
+  /* COMPLETAR */
+  .oracion-wrap { background: #E8F7FF; border-radius: 13px; padding: 14px 17px; margin-bottom: 10px; font-size: 1.07rem; font-weight: 700; line-height: 2; border: 2px solid var(--cian); }
+  .campo-fill { display: inline-block; border: none; border-bottom: 3px solid var(--azul); background: transparent; font-size: 1.02rem; font-weight: 800; font-family: 'Nunito', sans-serif; color: var(--azul); width: 130px; text-align: center; outline: none; margin: 0 3px; padding: 2px 4px; }
+
+  /* MEMORIA */
+  .tarjetas-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 9px; margin-bottom: 16px; }
+  .tarjeta-mem { aspect-ratio: 1; border-radius: 13px; border: 3px solid #E0E0FF; background: #E0F0FF; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; cursor: pointer; transition: all 0.25s; user-select: none; }
+  .tarjeta-mem .cara-oculta { display: block; }
+  .tarjeta-mem .cara-visible { display: none; font-size: 1.3rem; }
+  .tarjeta-mem.volteada { background: #EEF4FF; border-color: var(--azul); }
+  .tarjeta-mem.volteada .cara-oculta { display: none; }
+  .tarjeta-mem.volteada .cara-visible { display: block; }
+  .tarjeta-mem.pareada { background: #E8F5E9; border-color: var(--verde); pointer-events: none; }
+  .tarjeta-mem.pareada .cara-oculta { display: none; }
+  .tarjeta-mem.pareada .cara-visible { display: block; }
+
+  /* SIMÓN */
+  .simon-card { background: white; border-radius: 18px; padding: 18px 10px; text-align: center;
+    cursor: pointer; border: 4px solid #E0E0FF; transition: all 0.15s; user-select: none; }
+  .simon-card:hover { transform: scale(1.04); border-color: #bbb; }
+  .simon-highlight { transform: scale(1.14) !important; border-color: var(--azul) !important; background: #D8F0FF !important; box-shadow: 0 0 22px rgba(77,150,255,0.45); }
+
+  /* BOTONES */
+  .btn-principal { display: inline-flex; align-items: center; gap: 7px; background: linear-gradient(135deg,var(--azul),var(--cian)); color: white; border: none; border-radius: 50px; padding: 13px 26px; font-size: 1rem; font-weight: 900; cursor: pointer; transition: all 0.2s; font-family: 'Nunito', sans-serif; box-shadow: 0 5px 16px rgba(77,150,255,0.3); }
+  .btn-principal:hover { transform: translateY(-2px); box-shadow: 0 7px 22px rgba(77,150,255,0.4); }
+  .btn-secundario { display: inline-flex; align-items: center; gap: 7px; background: white; color: var(--azul); border: 3px solid var(--azul); border-radius: 50px; padding: 11px 22px; font-size: 0.93rem; font-weight: 900; cursor: pointer; transition: all 0.2s; font-family: 'Nunito', sans-serif; }
+  .btn-secundario:hover { background: #EEF4FF; }
+  .botones-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+
+  /* FEEDBACK */
+  .feedback { display: none; border-radius: 13px; padding: 13px 17px; margin-bottom: 13px; font-weight: 800; font-size: 0.95rem; animation: aparecer 0.4s ease both; }
+  .feedback.bien { background: #E8F5E9; color: #2E7D32; border: 2px solid var(--verde); display: flex; align-items: center; gap: 7px; }
+  .feedback.refuerzo { background: #FFF3E0; color: #E65100; border: 2px solid var(--naranja); display: flex; align-items: center; gap: 7px; }
+
+  /* PANTALLA FIN */
+  .pantalla-fin { display: none; text-align: center; padding: 40px 18px; animation: aparecer 0.6s ease both; }
+  .pantalla-fin h2 { font-family: 'Baloo 2', cursive; font-size: 2.4rem; font-weight: 800;
+    background: linear-gradient(135deg,var(--azul),var(--cian)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 12px; }
+  .estrellas-fin { font-size: 3.2rem; margin: 16px 0; display: block; animation: pulso 1s infinite; }
+  .resumen-fin { background: white; border-radius: 20px; padding: 20px; margin: 18px 0; box-shadow: 0 5px 18px rgba(0,0,0,0.07); font-size: 1.02rem; font-weight: 700; line-height: 2; }
+
+  /* NOTA DOCENTE */
+  .nota-docente { background: linear-gradient(135deg,#E0F0FF,#E5F8FF); border-radius: 16px; padding: 16px 20px; margin-top: 20px; border-left: 5px solid var(--azul); font-size: 0.86rem; line-height: 1.8; color: #444; }
+  .nota-docente h4 { font-weight: 900; color: var(--azul); margin-bottom: 6px; font-size: 0.92rem; }
+
+  /* CONFETTI */
+  .confetti-particle { position: fixed; width: 10px; height: 10px; border-radius: 2px; pointer-events: none; z-index: 9999; animation: cae 2s ease-out forwards; }
+
+  @keyframes bajar { from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:translateY(0);} }
+  @keyframes aparecer { from{opacity:0;transform:scale(0.96);}to{opacity:1;transform:scale(1);} }
+  @keyframes pulso { 0%,100%{transform:scale(1);}50%{transform:scale(1.07);} }
+  @keyframes rebotar { 0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);} }
+  @keyframes celebrar { 0%{transform:scale(1);}50%{transform:scale(1.04);}100%{transform:scale(1);} }
+  @keyframes cae { 0%{transform:translateY(-50px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;} }
+
+  @media(max-width:560px){
+    .opciones{grid-template-columns:1fr;}
+    .tarjetas-grid{grid-template-columns:repeat(4,1fr);}
+    .visual-box{gap:8px;}
+    .simon-grid{gap:8px!important;}
+  }
+</style>
+</head>
+<body>
+<div class="contenedor">
+
+  <div class="header">
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:5px;text-decoration:none;background:#EEF4FF;color:var(--azul);border:2px solid var(--azul);border-radius:50px;padding:5px 14px;font-weight:900;font-size:0.85rem;margin-bottom:10px;">⬅️ Menú</a>
+    <h1>El Viaje del Delfín Azul 🐬</h1>
+    <p>Sesión 2 · 10 actividades · ¡Luna te necesita! ✨</p>
+    <div class="emoji-fila">🐬 🌊 🐢 💎 🐚 🌙 🦈 🪼 ⭐ 🌺</div>
+  </div>
+
+  <div class="progreso-wrap">
+    <span>🌊 Avance</span>
+    <div class="barra-fondo"><div class="barra-relleno" id="barraProgreso"></div></div>
+    <div class="estrellas-total">⭐ <span id="puntaje">0</span></div>
+  </div>
+
+  <div class="mini-nav" id="miniNav">
+    <button class="mini-btn actual" onclick="irA(1)">1</button>
+    <button class="mini-btn" onclick="irA(2)">2</button>
+    <button class="mini-btn" onclick="irA(3)">3</button>
+    <button class="mini-btn" onclick="irA(4)">4</button>
+    <button class="mini-btn" onclick="irA(5)">5</button>
+    <button class="mini-btn" onclick="irA(6)">6</button>
+    <button class="mini-btn" onclick="irA(7)">7</button>
+    <button class="mini-btn" onclick="irA(8)">8</button>
+    <button class="mini-btn" onclick="irA(9)">9</button>
+    <button class="mini-btn" onclick="irA(10)">10</button>
+  </div>
+
+  <!-- ACT 1: MOVIMIENTO MARINO -->
+  <div class="actividad activa color-naranja" id="act1">
+    <span class="etiqueta-actividad naranja">🏃 Actividad 1 de 10</span>
+    <div class="tiempo-badge">⏱️ 3 minutos</div>
+    <h2>¡Despierta tu cuerpo marino! 🌊</h2>
+    <div class="instruccion">¡Antes de empezar, nos movemos como animales del mar! Haz cada movimiento. Tu psicóloga dice cuándo pasar al siguiente.</div>
+    <div class="tarjeta-movimiento">
+      <span class="emoji-grande" id="emojiMov">🐬</span>
+      <h3 id="tituloMov">¡Nada como un delfín!</h3>
+      <p id="descMov">Mueve los brazos de adelante a atrás como si nadaras. ¡10 veces!</p>
+    </div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap;">
+      <button class="btn-secundario" onclick="anteriorMov()">⬅️ Anterior</button>
+      <button class="btn-principal" onclick="siguienteMov()">Siguiente ➡️</button>
+    </div>
+    <div id="finMov" style="display:none;margin-top:13px;"><div class="feedback bien">🎉 ¡Cuerpo y cerebro listos para el gran viaje!</div></div>
+    <div class="botones-nav" id="nav1" style="display:none;">
+      <button class="btn-principal" onclick="irA(2)">Siguiente actividad ➡️</button>
+    </div>
+    <div class="nota-docente"><h4>📋 Nota para el docente:</h4>El movimiento previo regula el sistema nervioso y mejora la atención. Los movimientos cruzados son especialmente beneficiosos para niños con dislexia y TDAH.</div>
+  </div>
+
+  <!-- ACT 2: LECTURA + COMPRENSIÓN -->
+  <div class="actividad color-azul" id="act2">
+    <span class="etiqueta-actividad azul">📖 Actividad 2 de 10</span>
+    <div class="tiempo-badge">⏱️ 5 minutos</div>
+    <h2>¡Leo la historia de Luna! 🐬</h2>
+    <div class="instruccion">Lee despacito. Las palabras importantes están en <strong style="color:var(--azul)">azul</strong>. Puedes usar el dedo para seguir las letras.</div>
+    <div class="texto-leer">
+      Una mañana, la <strong>delfín</strong> Luna nadaba en el mar azul. 🌊 De repente, vio una <strong>perla</strong> brillante en el fondo del océano.<br><br>
+      "¡Quiero esa perla!", pensó Luna. Pero estaba muy <strong>profundo</strong>. Luna nadó rápido, saltó sobre las <strong>olas</strong> y pidió ayuda a su amiga la <strong>tortuga</strong> 🐢.<br><br>
+      Juntas, bajaron hasta el fondo. La tortuga abrió la <strong>concha</strong> 🐚 y ahí estaba la perla mágica. ✨<br><br>
+      Moraleja: ¡con la ayuda de tus amigos, puedes lograr lo que sea! 💪
+    </div>
+    <div class="instruccion">Ahora contesta. ¡Puedes volver a leer el texto! 👆</div>
+    <p style="font-weight:800;margin-bottom:8px;">¿Qué buscaba Luna en el fondo del mar?</p>
+    <div class="opciones" id="opciones2a">
+      <button class="opcion" onclick="verificar(this,true,'2a',2)"><span class="letra" style="background:var(--azul)">A</span> Una perla brillante 💎</button>
+      <button class="opcion" onclick="verificar(this,false,'2a',2)"><span class="letra" style="background:var(--rosa)">B</span> Un pez de colores 🐟</button>
+      <button class="opcion" onclick="verificar(this,false,'2a',2)"><span class="letra" style="background:var(--verde)">C</span> Una estrella de mar ⭐</button>
+      <button class="opcion" onclick="verificar(this,false,'2a',2)"><span class="letra" style="background:var(--morado)">D</span> Un coral bonito 🪸</button>
+    </div>
+    <div class="feedback" id="fb2a"></div>
+    <p style="font-weight:800;margin-bottom:8px;margin-top:13px;">¿Quién ayudó a Luna a llegar al fondo?</p>
+    <div class="opciones" id="opciones2b">
+      <button class="opcion" onclick="verificar(this,false,'2b',2)"><span class="letra" style="background:var(--rosa)">A</span> El tiburón 🦈</button>
+      <button class="opcion" onclick="verificar(this,true,'2b',2)"><span class="letra" style="background:var(--azul)">B</span> La tortuga 🐢</button>
+      <button class="opcion" onclick="verificar(this,false,'2b',2)"><span class="letra" style="background:var(--verde)">C</span> El cangrejo 🦀</button>
+      <button class="opcion" onclick="verificar(this,false,'2b',2)"><span class="letra" style="background:var(--morado)">D</span> El pulpo 🐙</button>
+    </div>
+    <div class="feedback" id="fb2b"></div>
+    <div class="botones-nav">
+      <button class="btn-secundario" onclick="irA(1)">⬅️ Atrás</button>
+      <button class="btn-principal" onclick="irA(3)">Siguiente ➡️</button>
+    </div>
+  </div>
+
+  <!-- ACT 3: SÍLABAS -->
+  <div class="actividad color-verde" id="act3">
+    <span class="etiqueta-actividad verde">🎵 Actividad 3 de 10</span>
+    <div class="tiempo-badge">⏱️ 4 minutos</div>
+    <h2>¡Sílabas locas! 🎵</h2>
+    <div class="instruccion">¿Cuántas sílabas tiene la palabra? 👏 ¡Palma las sílabas mientras las cuentas! Por ejemplo: <strong>DEL-FÍN</strong> = 2 palmadas.</div>
+
+    <div id="silaba-card" style="text-align:center;padding:28px 20px;background:linear-gradient(135deg,#E0F7FF,#F0FFF4);border-radius:20px;margin-bottom:16px;">
+      <div style="font-size:4rem;margin-bottom:10px;" id="silaba-emoji">🐬</div>
+      <div style="font-family:'Baloo 2',cursive;font-size:2.8rem;font-weight:800;color:var(--azul);letter-spacing:2px;margin-bottom:8px;" id="silaba-palabra">DELFÍN</div>
+      <div style="font-size:0.85rem;color:#888;font-weight:700;" id="silaba-contador">Palabra 1 de 5</div>
+    </div>
+
+    <p style="font-weight:800;margin-bottom:10px;text-align:center;">¿Cuántas sílabas tiene esta palabra?</p>
+    <div style="display:flex;gap:12px;justify-content:center;margin-bottom:14px;flex-wrap:wrap;" id="silaba-opciones"></div>
+    <div class="feedback" id="fb3"></div>
+
+    <div class="botones-nav">
+      <button class="btn-secundario" onclick="irA(2)">⬅️ Atrás</button>
+      <button class="btn-principal" onclick="irA(4)">Siguiente ➡️</button>
+    </div>
+    <div class="nota-docente"><h4>📋 Nota para el docente:</h4>La conciencia silábica es fundamental para la decodificación lectora. Pedir al niño que palmee las sílabas activa la ruta fonológica y el aprendizaje multisensorial.</div>
+  </div>
+
+  <!-- ACT 4: ORDENA LA HISTORIA -->
+  <div class="actividad color-rosa" id="act4">
+    <span class="etiqueta-actividad rosa">🔀 Actividad 4 de 10</span>
+    <div class="tiempo-badge">⏱️ 4 minutos</div>
+    <h2>¡Ordena la historia! 📖</h2>
+    <div class="instruccion">Toca los eventos en el orden en que ocurrieron en la historia. ¡El primero que pasó va el primero! Toca de nuevo para devolverlo.</div>
+    <div class="palabras-wrap" id="palabras4a">
+      <span class="palabra-chip" onclick="moverPalabra(this,'zona4a','palabras4a')">Bajan juntas al fondo</span>
+      <span class="palabra-chip" onclick="moverPalabra(this,'zona4a','palabras4a')">Luna nada en el mar</span>
+      <span class="palabra-chip" onclick="moverPalabra(this,'zona4a','palabras4a')">Encuentran la perla</span>
+      <span class="palabra-chip" onclick="moverPalabra(this,'zona4a','palabras4a')">Pide ayuda a la tortuga</span>
+      <span class="palabra-chip" onclick="moverPalabra(this,'zona4a','palabras4a')">Ve la perla brillante</span>
+    </div>
+    <p style="font-size:0.82rem;color:#888;font-weight:700;margin-bottom:4px;">📦 Tu orden:</p>
+    <div class="zona-respuesta" id="zona4a"></div>
+    <div style="display:flex;gap:7px;margin-bottom:16px;flex-wrap:wrap;">
+      <button class="btn-secundario" style="font-size:0.82rem;padding:8px 13px;" onclick="verificarOrden('zona4a','Luna nada en el mar Ve la perla brillante Pide ayuda a la tortuga Bajan juntas al fondo Encuentran la perla','fb4','palabras4a',4)">✅ Verificar</button>
+      <button class="btn-secundario" style="font-size:0.82rem;padding:8px 13px;color:var(--rosa);border-color:var(--rosa);" onclick="reiniciarOracion('zona4a','palabras4a','fb4')">🔄 Reiniciar</button>
+    </div>
+    <div class="feedback" id="fb4"></div>
+    <div class="botones-nav">
+      <button class="btn-secundario" onclick="irA(3)">⬅️ Atrás</button>
+      <button class="btn-principal" onclick="irA(5)">Siguiente ➡️</button>
+    </div>
+  </div>
+
+  <!-- ACT 5: ENCUENTRA EL SONIDO -->
+  <div class="actividad color-morado" id="act5">
+    <span class="etiqueta-actividad morado">🔊 Actividad 5 de 10</span>
+    <div class="tiempo-badge">⏱️ 4 minutos</div>
+    <h2>¡Encuentra el sonido! 🔊</h2>
+    <div class="instruccion">Escucha bien el sonido y toca la imagen cuya palabra empieza o termina con ese sonido. ¡Di las palabras en voz alta!</div>
+
+    <p style="font-weight:800;margin-bottom:8px;">1️⃣ ¿Cuál empieza con el sonido <strong style="color:var(--morado);font-size:1.2rem;">/p/</strong>?</p>
+    <div class="visual-box" id="visual5a">
+      <div class="visual-item" onclick="elegirSonido(this,'visual5a',true,'fb5a',5)"><span class="icon">💎</span><div class="label">Perla</div></div>
+      <div class="visual-item" onclick="elegirSonido(this,'visual5a',false,'fb5a',5)"><span class="icon">🐬</span><div class="label">Delfín</div></div>
+      <div class="visual-item" onclick="elegirSonido(this,'visual5a',false,'fb5a',5)"><span class="icon">🌊</span><div class="label">Ola</div></div>
+    </div>
+    <div class="feedback" id="fb5a"></div>
+
+    <p style="font-weight:800;margin-bottom:8px;margin-top:13px;">2️⃣ ¿Cuál empieza con el sonido <strong style="color:var(--morado);font-size:1.2rem;">/t/</strong>?</p>
+    <div class="visual-box" id="visual5b">
+      <div class="visual-item" onclick="elegirSonido(this,'visual5b',false,'fb5b',5)"><span class="icon">🌙</span><div class="label">Luna</div></div>
+      <div class="visual-item" onclick="elegirSonido(this,'visual5b',true,'fb5b',5)"><span class="icon">🐢</span><div class="label">Tortuga</div></div>
+      <div class="visual-item" onclick="elegirSonido(this,'visual5b',false,'fb5b',5)"><span class="icon">🐚</span><div class="label">Concha</div></div>
+    </div>
+    <div class="feedback" id="fb5b"></div>
+
+    <p style="font-weight:800;margin-bottom:8px;margin-top:13px;">3️⃣ ¿Cuál termina con el sonido <strong style="color:var(--morado);font-size:1.2rem;">/a/</strong>?</p>
+    <div class="visual-box" id="visual5c">
+      <div class="visual-item" onclick="elegirSonido(this,'visual5c',true,'fb5c',5)"><span class="icon">🌙</span><div class="label">Luna</div></div>
+      <div class="visual-item" onclick="elegirSonido(this,'visual5c',false,'fb5c',5)"><span class="icon">🐬</span><div class="label">Delfín</div></div>
+      <div class="visual-item" onclick="elegirSonido(this,'visual5c',false,'fb5c',5)"><span class="icon">🌊</span><div class="label">Mar</div></div>
+    </div>
+    <div class="feedback" id="fb5c"></div>
+
+    <p style="font-weight:800;margin-bottom:8px;margin-top:13px;">4️⃣ ¿Cuál empieza con el sonido <strong style="color:var(--morado);font-size:1.2rem;">/m/</strong>?</p>
+    <div class="visual-box" id="visual5d">
+      <div class="visual-item" onclick="elegirSonido(this,'visual5d',false,'fb5d',5)"><span class="icon">💎</span><div class="label">Perla</div></div>
+      <div class="visual-item" onclick="elegirSonido(this,'visual5d',true,'fb5d',5)"><span class="icon">🏖️</span><div class="label">Mar</div></div>
+      <div class="visual-item" onclick="elegirSonido(this,'visual5d',false,'fb5d',5)"><span class="icon">🌙</span><div class="label">Luna</div></div>
+    </div>
+    <div class="feedback" id="fb5d"></div>
+
+    <div class="botones-nav">
+      <button class="btn-secundario" onclick="irA(4)">⬅️ Atrás</button>
+      <button class="btn-principal" onclick="irA(6)">Siguiente ➡️</button>
+    </div>
+  </div>
+
+  <!-- ACT 6: LECTURA RÁPIDA -->
+  <div class="actividad color-cian" id="act6">
+    <span class="etiqueta-actividad cian">⚡ Actividad 6 de 10</span>
+    <div class="tiempo-badge">⏱️ 4 minutos</div>
+    <h2>¡Lectura rápida! ⚡</h2>
+    <div class="instruccion">¡Lee la palabra y toca la imagen correcta antes de que se acabe el tiempo! La barra de color te dice cuánto tiempo queda. ¡Rápido!</div>
+
+    <div id="lr-zona">
+      <div style="text-align:center;margin-bottom:8px;font-size:0.88rem;font-weight:800;color:#888;" id="lr-ronda">Ronda 1 de 6</div>
+      <div style="background:linear-gradient(135deg,#E0F7FF,#E8FFEF);border-radius:18px;padding:20px;text-align:center;margin-bottom:12px;">
+        <div style="font-family:'Baloo 2',cursive;font-size:3rem;font-weight:800;color:var(--azul);letter-spacing:3px;" id="lr-palabra">DELFÍN</div>
+      </div>
+      <div style="background:#E0F0FF;border-radius:20px;height:13px;margin-bottom:14px;overflow:hidden;">
+        <div id="lr-barra" style="height:100%;background:linear-gradient(90deg,var(--verde),var(--azul));border-radius:20px;width:100%;transition:none;"></div>
+      </div>
+      <div class="visual-box" id="lr-opciones" style="justify-content:center;"></div>
+    </div>
+
+    <div class="feedback" id="fb6"></div>
+    <div class="botones-nav">
+      <button class="btn-secundario" onclick="irA(5)">⬅️ Atrás</button>
+      <button class="btn-principal" onclick="irA(7)">Siguiente ➡️</button>
+    </div>
+    <div class="nota-docente"><h4>📋 Nota para el docente:</h4>La lectura rápida trabaja la velocidad de procesamiento visual y la automatización de la decodificación. Las rondas se aceleran progresivamente (3s → 2s).</div>
+  </div>
+
+  <!-- ACT 7: MEMORIA MARINA -->
+  <div class="actividad color-amarillo" id="act7">
+    <span class="etiqueta-actividad amarillo">🃏 Actividad 7 de 10</span>
+    <div class="tiempo-badge">⏱️ 4 minutos</div>
+    <h2>¡Memoria marina! 🧠</h2>
+    <div class="instruccion">Toca dos tarjetas para encontrar las parejas: una palabra y su dibujo. ¡Hay 5 pares escondidos en el fondo del mar!</div>
+    <div class="tarjetas-grid" id="gridMemoria"></div>
+    <div class="feedback" id="fb7"></div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px;">
+      <button class="btn-secundario" onclick="iniciarMemoria()">🔄 Mezclar de nuevo</button>
+    </div>
+    <div class="botones-nav">
+      <button class="btn-secundario" onclick="irA(6)">⬅️ Atrás</button>
+      <button class="btn-principal" onclick="irA(8)">Siguiente ➡️</button>
+    </div>
+  </div>
+
+  <!-- ACT 8: COMPLETA LAS FRASES -->
+  <div class="actividad color-verde" id="act8">
+    <span class="etiqueta-actividad verde">✏️ Actividad 8 de 10</span>
+    <div class="tiempo-badge">⏱️ 5 minutos</div>
+    <h2>¡Completa las frases! 💙</h2>
+    <div class="instruccion">Escribe la palabra que falta. ¡Recuerda la historia de Luna! Puedes volver a leerla en la actividad 2.</div>
+    <div class="oracion-wrap">Luna es una <input class="campo-fill" id="fill1" placeholder="¿qué animal?"> que vive en el mar.</div>
+    <div class="oracion-wrap">La perla estaba en el <input class="campo-fill" id="fill2" placeholder="¿dónde?"> del océano.</div>
+    <div class="oracion-wrap">La amiga de Luna es una <input class="campo-fill" id="fill3" placeholder="¿quién?">.</div>
+    <div class="oracion-wrap">Luna saltó sobre las <input class="campo-fill" id="fill4" placeholder="¿qué?"> del mar.</div>
+    <div class="oracion-wrap">La perla estaba dentro de una <input class="campo-fill" id="fill5" placeholder="¿dentro de qué?">.</div>
+    <div style="margin-top:16px;display:flex;gap:9px;flex-wrap:wrap;">
+      <button class="btn-principal" onclick="verificarCompletas()">✅ Verificar</button>
+      <button class="btn-secundario" onclick="limpiarCompletas()">🔄 Borrar</button>
+    </div>
+    <div class="feedback" id="fb8"></div>
+    <div class="botones-nav">
+      <button class="btn-secundario" onclick="irA(7)">⬅️ Atrás</button>
+      <button class="btn-principal" onclick="irA(9)">Siguiente ➡️</button>
+    </div>
+  </div>
+
+  <!-- ACT 9: SIMÓN DICE MARINO -->
+  <div class="actividad color-morado" id="act9">
+    <span class="etiqueta-actividad morado">🎮 Actividad 9 de 10</span>
+    <div class="tiempo-badge">⏱️ 5 minutos</div>
+    <h2>¡Simón dice marino! 🎮</h2>
+    <div class="instruccion">¡Mira qué criatura se ilumina y en qué orden! Después, repite la secuencia tocando las mismas criaturas en el mismo orden. ¡Empieza fácil y se complica!</div>
+
+    <div style="text-align:center;margin-bottom:12px;font-size:0.92rem;font-weight:800;color:var(--morado);" id="simon-estado">Pulsa ▶️ Iniciar para empezar</div>
+
+    <div class="simon-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;max-width:360px;margin-left:auto;margin-right:auto;">
+      <div class="simon-card" id="simon-c0" onclick="simonClick(0)">
+        <span style="font-size:2.6rem;display:block;">🐬</span>
+        <div style="font-weight:800;font-size:0.92rem;margin-top:6px;color:var(--azul);">Delfín</div>
+      </div>
+      <div class="simon-card" id="simon-c1" onclick="simonClick(1)">
+        <span style="font-size:2.6rem;display:block;">🐢</span>
+        <div style="font-weight:800;font-size:0.92rem;margin-top:6px;color:var(--verde);">Tortuga</div>
+      </div>
+      <div class="simon-card" id="simon-c2" onclick="simonClick(2)">
+        <span style="font-size:2.6rem;display:block;">🪼</span>
+        <div style="font-weight:800;font-size:0.92rem;margin-top:6px;color:var(--rosa);">Medusa</div>
+      </div>
+      <div class="simon-card" id="simon-c3" onclick="simonClick(3)">
+        <span style="font-size:2.6rem;display:block;">⭐</span>
+        <div style="font-weight:800;font-size:0.92rem;margin-top:6px;color:var(--amarillo);">Estrella</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-bottom:13px;">
+      <button class="btn-principal" id="simon-btnIniciar" onclick="iniciarRondaSimon()">▶️ Iniciar</button>
+    </div>
+
+    <div class="feedback" id="fb9"></div>
+    <div class="botones-nav">
+      <button class="btn-secundario" onclick="irA(8)">⬅️ Atrás</button>
+      <button class="btn-principal" onclick="irA(10)">Siguiente ➡️</button>
+    </div>
+    <div class="nota-docente"><h4>📋 Nota para el docente:</h4>El juego de Simón trabaja la memoria de trabajo auditiva y visual, y la velocidad de procesamiento. Las secuencias crecientes (2→5 elementos) aumentan la demanda cognitiva progresivamente.</div>
+  </div>
+
+  <!-- ACT 10: CREA Y SIENTE -->
+  <div class="actividad color-rosa" id="act10">
+    <span class="etiqueta-actividad rosa">🎨 Actividad 10 de 10</span>
+    <div class="tiempo-badge">⏱️ 5 minutos</div>
+    <h2>¡Crea y siente! 🖌️</h2>
+    <div class="instruccion">¡Última actividad! Tiene 3 partes cortitas. ¡Vamos a crear!</div>
+
+    <p style="font-weight:900;color:var(--rosa);margin-bottom:7px;">🖊️ Parte 1: ¿Qué hace Luna con la perla?</p>
+    <div class="instruccion" style="margin-bottom:11px;">La perla es mágica. ¿Qué hace Luna con ella? Elige lo que más te guste:</div>
+    <div class="opciones" id="opciones10a">
+      <button class="opcion" onclick="elegirFinal(this)"><span class="letra" style="background:var(--azul)">A</span> La comparte con todos sus amigos del mar 🐬🐢🐙</button>
+      <button class="opcion" onclick="elegirFinal(this)"><span class="letra" style="background:var(--rosa)">B</span> La cuelga en su gruta como un tesoro 🏠💎</button>
+      <button class="opcion" onclick="elegirFinal(this)"><span class="letra" style="background:var(--verde)">C</span> La usa para brillar en la oscuridad del mar 🌊✨</button>
+      <button class="opcion" onclick="elegirFinal(this)"><span class="letra" style="background:var(--morado)">D</span> La devuelve al océano para que todos la vean 🌊💎</button>
+    </div>
+    <div class="feedback" id="fb10a"></div>
+
+    <p style="font-weight:900;color:var(--rosa);margin-bottom:7px;margin-top:15px;">✏️ Parte 2: Escribe una frase sobre tu final</p>
+    <div class="instruccion">Una sola oración. ¡No importa si cometes errores! Lo importante es intentarlo. 💪</div>
+    <textarea id="miHistoria" style="width:100%;min-height:75px;border:3px solid var(--rosa);border-radius:13px;padding:13px;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:700;resize:vertical;outline:none;color:var(--texto);background:#FFF8EE;" placeholder="Escribe aquí tu frase..."></textarea>
+
+    <p style="font-weight:900;color:var(--rosa);margin-bottom:7px;margin-top:15px;">😊 Parte 3: ¿Cómo te sientes ahora?</p>
+    <div class="visual-box" id="visual10c">
+      <div class="visual-item" onclick="elegirEmocion(this,'visual10c')"><span class="icon">😄</span><div class="label">¡Super bien!</div></div>
+      <div class="visual-item" onclick="elegirEmocion(this,'visual10c')"><span class="icon">🙂</span><div class="label">Bien</div></div>
+      <div class="visual-item" onclick="elegirEmocion(this,'visual10c')"><span class="icon">😐</span><div class="label">Regular</div></div>
+      <div class="visual-item" onclick="elegirEmocion(this,'visual10c')"><span class="icon">😔</span><div class="label">Cansada</div></div>
+    </div>
+
+    <div style="margin-top:16px;">
+      <button class="btn-principal" style="background:linear-gradient(135deg,var(--rosa),var(--morado));" onclick="terminarSesion()">🏆 ¡Terminar sesión!</button>
+    </div>
+    <div class="botones-nav">
+      <button class="btn-secundario" onclick="irA(9)">⬅️ Atrás</button>
+    </div>
+    <div class="nota-docente"><h4>📋 Nota para el docente:</h4>La parte 1 trabaja comprensión lectora creativa. La parte 2 promueve expresión escrita libre sin presión de corrección ortográfica. La parte 3 es un cierre socioemocional para detectar el estado de la niña al finalizar.</div>
+  </div>
+
+  <!-- PANTALLA FIN -->
+  <div class="pantalla-fin" id="pantFin">
+    <span class="estrellas-fin" id="estrellasFin">⭐⭐⭐⭐⭐</span>
+    <h2 id="tituloFin">¡Lo lograste!</h2>
+    <p style="font-size:1.1rem;font-weight:700;color:#555;margin-bottom:13px;" id="subtituloFin"></p>
+    <div class="resumen-fin">
+      <div>⭐ Estrellas conseguidas: <strong id="puntajeFin">0</strong></div>
+      <div>✅ Actividades completadas: <strong>10 de 10</strong></div>
+      <div>💪 ¡Tu esfuerzo fue increíble!</div>
+    </div>
+    <div style="background:linear-gradient(135deg,#E0F7FF,#E0FFE8);border-radius:17px;padding:17px 20px;margin-bottom:20px;text-align:left;">
+      <p style="font-weight:900;color:var(--azul);margin-bottom:8px;font-size:0.98rem;">🌟 Hoy trabajaste:</p>
+      <p style="font-weight:700;line-height:2;color:#444;">
+        ✔️ Conciencia fonológica — sílabas y sonidos<br>
+        ✔️ Velocidad lectora — leer con tiempo<br>
+        ✔️ Comprensión lectora — entender la historia<br>
+        ✔️ Memoria de trabajo — recordar secuencias<br>
+        ✔️ Velocidad de procesamiento — reaccionar rápido<br>
+        ✔️ Ordenar eventos de una historia<br>
+        ✔️ Jugar con la memoria visual<br>
+        ✔️ Expresarte de forma creativa ✨
+      </p>
+    </div>
+    <button class="btn-principal" style="background:linear-gradient(135deg,var(--azul),var(--cian));" onclick="reiniciarSesion()">🔄 Hacer la sesión de nuevo</button>
+    <br><br>
+    <a href="index.html" class="btn-secundario" style="display:inline-flex;text-decoration:none;">🏠 Volver al menú</a>
+  </div>
+
+</div>
+
+<script>
+// ===== ESTADO =====
+let puntaje = 0, actividadActual = 1;
+const TOTAL = 10;
+const hechas = new Set();
+
+// ===== MOVIMIENTOS MARINOS =====
+const movs = [
+  {emoji:"🐬",titulo:"¡Nada como un delfín!",desc:"Mueve los brazos de adelante a atrás como si nadaras. ¡10 veces!"},
+  {emoji:"🌊",titulo:"¡Salta como una ola!",desc:"Salta de puntillas 8 veces seguidas. ¡Como las olas del mar!"},
+  {emoji:"🦀",titulo:"¡Camina como un cangrejo!",desc:"Camina de lado 5 pasos a la derecha y 5 pasos a la izquierda. ¡Repite 2 veces!"},
+  {emoji:"🤸",titulo:"¡Estira como un pulpo!",desc:"Estira los brazos hacia arriba y hacia los lados, 8 veces. ¡Imagina que eres un pulpo!"},
+  {emoji:"🤿",titulo:"¡Sopla burbujas!",desc:"Inhala profundo y sopla muy despacito por la boca, como si estuvieras bajo el agua. ¡5 veces!"}
+];
+let idxMov = 0;
+
+function siguienteMov() {
+  if (idxMov < movs.length - 1) { idxMov++; renderMov(); }
+  else {
+    document.getElementById('finMov').style.display = 'block';
+    document.getElementById('nav1').style.display = 'flex';
+    sumarP(5); hechas.add(1); updateNav();
+  }
+}
+function anteriorMov() { if (idxMov > 0) { idxMov--; renderMov(); } }
+function renderMov() {
+  document.getElementById('emojiMov').textContent = movs[idxMov].emoji;
+  document.getElementById('tituloMov').textContent = movs[idxMov].titulo;
+  document.getElementById('descMov').textContent = movs[idxMov].desc;
+}
+
+// ===== PUNTAJE =====
+function sumarP(n) { puntaje += n; document.getElementById('puntaje').textContent = puntaje; confetti(); }
+function updateNav() {
+  document.querySelectorAll('.mini-btn').forEach((b, i) => {
+    b.classList.remove('actual', 'hecha');
+    if (i + 1 === actividadActual) b.classList.add('actual');
+    else if (hechas.has(i + 1)) b.classList.add('hecha');
+  });
+  const pct = Math.min((actividadActual - 1) / TOTAL * 100, 100);
+  document.getElementById('barraProgreso').style.width = pct + '%';
+}
+
+// ===== NAVEGACIÓN =====
+function irA(n) {
+  document.querySelectorAll('.actividad').forEach(a => a.classList.remove('activa'));
+  document.getElementById('pantFin').style.display = 'none';
+  document.getElementById('act' + n).classList.add('activa');
+  actividadActual = n; updateNav();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ===== OPCIÓN MÚLTIPLE =====
+function verificar(btn, ok, grupo, act) {
+  document.getElementById('opciones' + grupo).querySelectorAll('.opcion').forEach(o => o.classList.add('deshabilitada'));
+  const fb = document.getElementById('fb' + grupo);
+  if (ok) { btn.classList.add('correcta'); fb.className = 'feedback bien'; fb.innerHTML = '🎉 ¡Muy bien! Respuesta correcta. +3 ⭐'; sumarP(3); hechas.add(act); updateNav(); }
+  else { btn.classList.add('incorrecta'); fb.className = 'feedback refuerzo'; fb.innerHTML = '💪 ¡Casi! Vuelve a leer el texto.'; }
+}
+
+// ===== SÍLABAS =====
+const silabas = [
+  {palabra:'DELFÍN', emoji:'🐬', sil:2, opciones:[2,3,4], division:'DEL-FÍN'},
+  {palabra:'TORTUGA', emoji:'🐢', sil:3, opciones:[2,3,4], division:'TOR-TU-GA'},
+  {palabra:'PERLA', emoji:'💎', sil:2, opciones:[1,2,3], division:'PER-LA'},
+  {palabra:'OCÉANO', emoji:'🌊', sil:4, opciones:[3,4,5], division:'O-CÉ-A-NO'},
+  {palabra:'CONCHA', emoji:'🐚', sil:2, opciones:[2,3,1], division:'CON-CHA'},
+];
+let silIdx = 0;
+
+function renderSilaba() {
+  if (silIdx >= silabas.length) return;
+  const s = silabas[silIdx];
+  document.getElementById('silaba-emoji').textContent = s.emoji;
+  document.getElementById('silaba-palabra').textContent = s.palabra;
+  document.getElementById('silaba-contador').textContent = 'Palabra ' + (silIdx + 1) + ' de 5';
+  const cont = document.getElementById('silaba-opciones');
+  cont.innerHTML = '';
+  const opts = [...s.opciones].sort(() => Math.random() - 0.5);
+  opts.forEach(n => {
+    const btn = document.createElement('button');
+    btn.className = 'btn-principal';
+    btn.style.cssText = 'width:72px;height:72px;font-size:1.9rem;font-weight:900;border-radius:16px;padding:0;justify-content:center;';
+    btn.textContent = n;
+    btn.onclick = () => verificarSilaba(n, s);
+    cont.appendChild(btn);
+  });
+  document.getElementById('fb3').className = 'feedback';
+}
+
+function verificarSilaba(respuesta, s) {
+  const ok = respuesta === s.sil;
+  const fb = document.getElementById('fb3');
+  document.getElementById('silaba-opciones').querySelectorAll('button').forEach(b => b.disabled = true);
+  if (ok) {
+    fb.className = 'feedback bien';
+    fb.innerHTML = '✅ ¡Muy bien! ' + s.division + ' = ' + s.sil + ' sílabas. +2 ⭐';
+    sumarP(2); hechas.add(3); updateNav();
+  } else {
+    fb.className = 'feedback refuerzo';
+    fb.innerHTML = '💪 Son ' + s.sil + ' sílabas: ' + s.division + '. ¡Palmea!';
+  }
+  silIdx++;
+  if (silIdx < silabas.length) {
+    setTimeout(() => renderSilaba(), 1600);
+  } else {
+    setTimeout(() => {
+      fb.className = 'feedback bien';
+      fb.innerHTML = '🎉 ¡Completaste las 5 palabras! ¡Eres una crack!';
+    }, 1600);
+  }
+}
+
+// ===== ORDENAR EVENTOS =====
+function moverPalabra(chip, zonaId, origenId) {
+  document.getElementById(zonaId).appendChild(chip);
+  chip.classList.add('enzona');
+  chip.onclick = () => regresarPalabra(chip, zonaId, origenId);
+}
+function regresarPalabra(chip, zonaId, origenId) {
+  document.getElementById(origenId).appendChild(chip);
+  chip.classList.remove('enzona');
+  chip.onclick = () => moverPalabra(chip, zonaId, origenId);
+}
+function verificarOrden(zonaId, correcta, fbId, origenId, act) {
+  const chips = Array.from(document.getElementById(zonaId).querySelectorAll('.palabra-chip'));
+  const texto = chips.map(c => c.textContent.trim()).join(' ');
+  const fb = document.getElementById(fbId);
+  if (texto === correcta) {
+    fb.className = 'feedback bien'; fb.innerHTML = '✅ ¡Orden perfecto! +5 ⭐';
+    sumarP(5); hechas.add(act); updateNav();
+    chips.forEach(c => { c.style.pointerEvents = 'none'; c.classList.add('enzona'); });
+  } else { fb.className = 'feedback refuerzo'; fb.innerHTML = '🤔 Revisa el orden. ¿Qué pasó primero en la historia?'; }
+}
+function reiniciarOracion(zonaId, origenId, fbId) {
+  Array.from(document.getElementById(zonaId).querySelectorAll('.palabra-chip')).forEach(c => {
+    c.classList.remove('enzona'); c.style.pointerEvents = '';
+    document.getElementById(origenId).appendChild(c);
+    c.onclick = () => moverPalabra(c, zonaId, origenId);
+  });
+  document.getElementById(fbId).className = 'feedback';
+}
+
+// ===== ELEGIR SONIDO =====
+function elegirSonido(el, grupoId, ok, fbId, act) {
+  document.getElementById(grupoId).querySelectorAll('.visual-item').forEach(v => v.style.pointerEvents = 'none');
+  const fb = document.getElementById(fbId);
+  if (ok) {
+    el.classList.add('seleccionado');
+    fb.className = 'feedback bien'; fb.innerHTML = '🎉 ¡Correcto! Ese es el sonido. +3 ⭐';
+    sumarP(3); hechas.add(act); updateNav();
+  } else {
+    el.style.borderColor = 'var(--naranja)'; el.style.background = '#FFF3E0';
+    fb.className = 'feedback refuerzo'; fb.innerHTML = '💪 ¡Casi! Di las palabras en voz alta y escucha el primer sonido.';
+  }
+}
+
+// ===== LECTURA RÁPIDA =====
+const rondasR = [
+  {palabra:'DELFÍN', opciones:[{emoji:'🐬',label:'Delfín',ok:true},{emoji:'🐚',label:'Concha',ok:false},{emoji:'🌊',label:'Ola',ok:false}]},
+  {palabra:'PERLA',  opciones:[{emoji:'💎',label:'Perla',ok:true},{emoji:'🐬',label:'Delfín',ok:false},{emoji:'🐢',label:'Tortuga',ok:false}]},
+  {palabra:'TORTUGA',opciones:[{emoji:'🐢',label:'Tortuga',ok:true},{emoji:'🦈',label:'Tiburón',ok:false},{emoji:'🐙',label:'Pulpo',ok:false}]},
+  {palabra:'OLA',    opciones:[{emoji:'🌊',label:'Ola',ok:true},{emoji:'💎',label:'Perla',ok:false},{emoji:'🐚',label:'Concha',ok:false}]},
+  {palabra:'CONCHA', opciones:[{emoji:'🐚',label:'Concha',ok:true},{emoji:'🌙',label:'Luna',ok:false},{emoji:'🐢',label:'Tortuga',ok:false}]},
+  {palabra:'MAR',    opciones:[{emoji:'🏖️',label:'Mar',ok:true},{emoji:'🐬',label:'Delfín',ok:false},{emoji:'🌙',label:'Luna',ok:false}]},
+];
+const tiemposR = [3000, 3000, 2500, 2500, 2000, 2000];
+let rondaR = 0, timerR = null, lrTerminado = false;
+
+function iniciarLR() {
+  rondaR = 0; lrTerminado = false;
+  mostrarRondaR();
+}
+function mostrarRondaR() {
+  if (rondaR >= rondasR.length) {
+    document.getElementById('lr-zona').style.display = 'none';
+    const fb = document.getElementById('fb6');
+    fb.className = 'feedback bien';
+    fb.innerHTML = '🎉 ¡Lectura rápida completada! ¡Eres increíble!';
+    hechas.add(6); updateNav();
+    lrTerminado = true;
+    return;
+  }
+  const r = rondasR[rondaR];
+  document.getElementById('lr-ronda').textContent = 'Ronda ' + (rondaR + 1) + ' de 6';
+  document.getElementById('lr-palabra').textContent = r.palabra;
+  document.getElementById('fb6').className = 'feedback';
+
+  const opts = [...r.opciones].sort(() => Math.random() - 0.5);
+  const cont = document.getElementById('lr-opciones');
+  cont.innerHTML = '';
+  opts.forEach(opt => {
+    const div = document.createElement('div');
+    div.className = 'visual-item';
+    div.innerHTML = '<span class="icon">' + opt.emoji + '</span><div class="label">' + opt.label + '</div>';
+    div.onclick = () => elegirRapida(opt.ok);
+    cont.appendChild(div);
+  });
+
+  const dur = tiemposR[rondaR];
+  const barra = document.getElementById('lr-barra');
+  barra.style.transition = 'none';
+  barra.style.width = '100%';
+  barra.style.background = 'linear-gradient(90deg,var(--verde),var(--azul))';
+  setTimeout(() => {
+    barra.style.transition = 'width ' + dur + 'ms linear, background ' + (dur * 0.6) + 'ms ease ' + (dur * 0.4) + 'ms';
+    barra.style.width = '0%';
+    barra.style.background = 'linear-gradient(90deg,var(--naranja),var(--rojo))';
+  }, 80);
+
+  timerR = setTimeout(() => onTimeoutR(), dur);
+}
+function elegirRapida(ok) {
+  if (lrTerminado) return;
+  clearTimeout(timerR);
+  document.getElementById('lr-barra').style.transition = 'none';
+  document.getElementById('lr-opciones').querySelectorAll('.visual-item').forEach(v => v.style.pointerEvents = 'none');
+  const fb = document.getElementById('fb6');
+  if (ok) {
+    fb.className = 'feedback bien';
+    fb.innerHTML = '⚡ ¡Muy rápido! +2 ⭐';
+    sumarP(2); hechas.add(6); updateNav();
+  } else {
+    fb.className = 'feedback refuerzo';
+    fb.innerHTML = '💪 ¡Casi! Lee la palabra de nuevo.';
+  }
+  rondaR++;
+  setTimeout(() => mostrarRondaR(), 1400);
+}
+function onTimeoutR() {
+  document.getElementById('lr-opciones').querySelectorAll('.visual-item').forEach(v => v.style.pointerEvents = 'none');
+  const fb = document.getElementById('fb6');
+  fb.className = 'feedback refuerzo';
+  fb.innerHTML = '⏰ ¡Tiempo! Vamos a la siguiente palabra.';
+  rondaR++;
+  setTimeout(() => mostrarRondaR(), 1400);
+}
+
+// ===== MEMORIA =====
+const paresM = [
+  {id:'a', emoji:'🐬', pal:'Luna'},
+  {id:'b', emoji:'💎', pal:'Perla'},
+  {id:'c', emoji:'🐢', pal:'Tortuga'},
+  {id:'d', emoji:'🌊', pal:'Ola'},
+  {id:'e', emoji:'🐚', pal:'Concha'},
+];
+let abierto = null, bloqueo = false, encontrados = 0;
+function iniciarMemoria() {
+  encontrados = 0; abierto = null; bloqueo = false;
+  document.getElementById('fb7').className = 'feedback';
+  const cartas = [];
+  paresM.forEach(p => { cartas.push({tipo:'e', val:p.emoji, id:p.id}); cartas.push({tipo:'p', val:p.pal, id:p.id}); });
+  cartas.sort(() => Math.random() - 0.5);
+  const grid = document.getElementById('gridMemoria'); grid.innerHTML = '';
+  cartas.forEach(c => {
+    const div = document.createElement('div'); div.className = 'tarjeta-mem';
+    div.dataset.id = c.id; div.dataset.tipo = c.tipo;
+    div.innerHTML = '<span class="cara-oculta">❓</span><span class="cara-visible">' + c.val + '</span>';
+    div.onclick = () => voltear(div); grid.appendChild(div);
+  });
+}
+function voltear(card) {
+  if (bloqueo || card.classList.contains('pareada') || card.classList.contains('volteada')) return;
+  card.classList.add('volteada');
+  if (!abierto) { abierto = card; return; }
+  bloqueo = true;
+  const p1 = abierto, p2 = card;
+  if (p1.dataset.id === p2.dataset.id && p1.dataset.tipo !== p2.dataset.tipo) {
+    setTimeout(() => {
+      p1.classList.add('pareada'); p2.classList.add('pareada');
+      p1.classList.remove('volteada'); p2.classList.remove('volteada');
+      abierto = null; bloqueo = false; encontrados++;
+      if (encontrados === 5) { const fb = document.getElementById('fb7'); fb.className = 'feedback bien'; fb.innerHTML = '🎉 ¡Todos los pares encontrados! +5 ⭐'; sumarP(5); hechas.add(7); updateNav(); }
+    }, 400);
+  } else {
+    setTimeout(() => { p1.classList.remove('volteada'); p2.classList.remove('volteada'); abierto = null; bloqueo = false; }, 900);
+  }
+}
+
+// ===== COMPLETAR =====
+const rComp = {
+  fill1: ['delfín', 'delfin', 'una delfín', 'una delfin'],
+  fill2: ['fondo', 'el fondo'],
+  fill3: ['tortuga', 'una tortuga', 'la tortuga'],
+  fill4: ['olas', 'las olas'],
+  fill5: ['concha', 'una concha', 'la concha'],
+};
+function verificarCompletas() {
+  let ok = 0;
+  Object.keys(rComp).forEach(id => {
+    const v = document.getElementById(id).value.trim().toLowerCase();
+    const c = rComp[id].some(r => v === r);
+    document.getElementById(id).style.borderBottomColor = c ? 'var(--verde)' : 'var(--rosa)';
+    if (c) ok++;
+  });
+  const fb = document.getElementById('fb8');
+  if (ok === 5) { fb.className = 'feedback bien'; fb.innerHTML = '🏆 ¡Perfectas! +5 ⭐'; sumarP(5); hechas.add(8); updateNav(); }
+  else if (ok >= 2) { fb.className = 'feedback bien'; fb.innerHTML = '✅ ' + ok + ' de 5 correctas. +' + ok + ' ⭐'; sumarP(ok); hechas.add(8); updateNav(); }
+  else { fb.className = 'feedback refuerzo'; fb.innerHTML = '💪 Vuelve al cuento e inténtalo de nuevo.'; }
+}
+function limpiarCompletas() {
+  ['fill1','fill2','fill3','fill4','fill5'].forEach(id => { document.getElementById(id).value = ''; document.getElementById(id).style.borderBottomColor = 'var(--azul)'; });
+  document.getElementById('fb8').className = 'feedback';
+}
+
+// ===== SIMÓN DICE MARINO =====
+let simonSeq = [], simonInput = [], simonRonda = 0, simonActivo = false;
+
+function iniciarRondaSimon() {
+  simonInput = [];
+  simonActivo = false;
+  document.getElementById('simon-btnIniciar').style.display = 'none';
+  simonSeq.push(Math.floor(Math.random() * 4));
+  document.getElementById('simon-estado').textContent = 'Ronda ' + (simonRonda + 1) + ' de 4: ¡Mira la secuencia!';
+  document.querySelectorAll('.simon-card').forEach(c => c.style.pointerEvents = 'none');
+  playSimon(0);
+}
+function playSimon(i) {
+  if (i >= simonSeq.length) {
+    setTimeout(() => {
+      document.getElementById('simon-estado').textContent = '¡Ahora repite tú! Toca en el mismo orden.';
+      document.querySelectorAll('.simon-card').forEach(c => c.style.pointerEvents = '');
+      simonActivo = true;
+    }, 500);
+    return;
+  }
+  const card = document.getElementById('simon-c' + simonSeq[i]);
+  card.classList.add('simon-highlight');
+  setTimeout(() => {
+    card.classList.remove('simon-highlight');
+    setTimeout(() => playSimon(i + 1), 350);
+  }, 650);
+}
+function simonClick(idx) {
+  if (!simonActivo) return;
+  simonInput.push(idx);
+  const card = document.getElementById('simon-c' + idx);
+  card.classList.add('simon-highlight');
+  setTimeout(() => card.classList.remove('simon-highlight'), 280);
+
+  const pos = simonInput.length - 1;
+  if (simonInput[pos] !== simonSeq[pos]) {
+    simonActivo = false;
+    document.querySelectorAll('.simon-card').forEach(c => c.style.pointerEvents = 'none');
+    const fb = document.getElementById('fb9');
+    fb.className = 'feedback refuerzo';
+    fb.innerHTML = '💪 ¡Casi! Mira bien la secuencia.';
+    simonRonda++;
+    if (simonRonda < 4) {
+      setTimeout(() => { fb.className = 'feedback'; iniciarRondaSimon(); }, 2000);
+    } else {
+      setTimeout(() => finSimon(), 2000);
+    }
+    return;
+  }
+  if (simonInput.length === simonSeq.length) {
+    simonActivo = false;
+    document.querySelectorAll('.simon-card').forEach(c => c.style.pointerEvents = 'none');
+    const fb = document.getElementById('fb9');
+    fb.className = 'feedback bien';
+    fb.innerHTML = '🎉 ¡Ronda ' + (simonRonda + 1) + ' completada! +3 ⭐';
+    sumarP(3); hechas.add(9); updateNav();
+    simonRonda++;
+    if (simonRonda < 4) {
+      setTimeout(() => { fb.className = 'feedback'; iniciarRondaSimon(); }, 1800);
+    } else {
+      setTimeout(() => finSimon(), 1800);
+    }
+  }
+}
+function finSimon() {
+  const fb = document.getElementById('fb9');
+  fb.className = 'feedback bien';
+  fb.innerHTML = '🏆 ¡Simón marino completado! ¡Memoria increíble!';
+  document.getElementById('simon-estado').textContent = '¡Completado! 🎉';
+}
+
+// ===== ACT 10 =====
+function elegirFinal(btn) {
+  document.getElementById('opciones10a').querySelectorAll('.opcion').forEach(o => o.classList.remove('correcta'));
+  btn.classList.add('correcta');
+  document.getElementById('fb10a').className = 'feedback bien';
+  document.getElementById('fb10a').innerHTML = '🎉 ¡Genial! ¡Te gusta ese final! +2 ⭐';
+  sumarP(2);
+}
+function elegirEmocion(el, gId) {
+  document.getElementById(gId).querySelectorAll('.visual-item').forEach(v => v.classList.remove('seleccionado'));
+  el.classList.add('seleccionado');
+}
+function terminarSesion() { hechas.add(10); sumarP(3); mostrarFin(); }
+
+// ===== FIN =====
+function mostrarFin() {
+  document.querySelectorAll('.actividad').forEach(a => a.classList.remove('activa'));
+  document.getElementById('barraProgreso').style.width = '100%';
+  document.getElementById('pantFin').style.display = 'block';
+  document.getElementById('puntajeFin').textContent = puntaje;
+  let t, s, e;
+  if (puntaje >= 55) { t = '¡ERES UNA CAMPEONA! 🏆'; s = '¡Hiciste todo de forma increíble!'; e = '⭐⭐⭐⭐⭐'; }
+  else if (puntaje >= 30) { t = '¡Lo lograste! 🎉'; s = '¡Muy buen trabajo! Cada vez eres mejor.'; e = '⭐⭐⭐⭐'; }
+  else { t = '¡Lo intentaste! 💪'; s = '¡El esfuerzo es lo más importante! Sigue así.'; e = '⭐⭐⭐'; }
+  document.getElementById('tituloFin').textContent = t;
+  document.getElementById('subtituloFin').textContent = s;
+  document.getElementById('estrellasFin').textContent = e;
+  for (let i = 0; i < 50; i++) setTimeout(() => confetti(), i * 50);
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ===== REINICIAR =====
+function reiniciarSesion() {
+  puntaje = 0; actividadActual = 1; idxMov = 0; hechas.clear();
+  silIdx = 0; rondaR = 0; lrTerminado = false;
+  simonSeq = []; simonInput = []; simonRonda = 0; simonActivo = false;
+  document.getElementById('puntaje').textContent = '0';
+  document.getElementById('barraProgreso').style.width = '0%';
+  document.getElementById('pantFin').style.display = 'none';
+  document.getElementById('finMov').style.display = 'none';
+  document.getElementById('nav1').style.display = 'none';
+  renderMov();
+  renderSilaba();
+  iniciarMemoria();
+  limpiarCompletas();
+  // Reset lectura rápida
+  document.getElementById('lr-zona').style.display = 'block';
+  iniciarLR();
+  // Reset Simón
+  document.getElementById('simon-btnIniciar').style.display = 'inline-flex';
+  document.getElementById('simon-estado').textContent = 'Pulsa ▶️ Iniciar para empezar';
+  document.querySelectorAll('.simon-card').forEach(c => c.style.pointerEvents = '');
+  // Reset feedbacks
+  ['fb2a','fb2b','fb3','fb4','fb5a','fb5b','fb5c','fb5d','fb6','fb7','fb8','fb9','fb10a'].forEach(id => { const el = document.getElementById(id); if (el) el.className = 'feedback'; });
+  document.getElementById('simon-resultado') && (document.getElementById('simon-resultado').className = 'feedback');
+  document.querySelectorAll('.opcion').forEach(o => o.classList.remove('correcta','incorrecta','deshabilitada'));
+  document.querySelectorAll('.visual-item').forEach(v => { v.classList.remove('seleccionado'); v.style.pointerEvents = ''; v.style.borderColor = ''; v.style.background = ''; });
+  document.getElementById('miHistoria').value = '';
+  // Reset zona4a
+  reiniciarOracion('zona4a','palabras4a','fb4');
+  document.querySelectorAll('.actividad').forEach(a => a.classList.remove('activa'));
+  document.getElementById('act1').classList.add('activa');
+  updateNav();
+}
+
+// ===== CONFETTI =====
+const cors = ['#4D96FF','#00C9FF','#6BCB77','#FFD93D','#FF6B9D','#C77DFF'];
+function confetti() {
+  const p = document.createElement('div'); p.className = 'confetti-particle';
+  p.style.left = Math.random() * 100 + 'vw'; p.style.top = '-20px';
+  p.style.background = cors[Math.floor(Math.random() * cors.length)];
+  p.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+  p.style.animationDuration = (1.5 + Math.random()) + 's';
+  p.style.animationDelay = Math.random() * 0.4 + 's';
+  document.body.appendChild(p); setTimeout(() => p.remove(), 3000);
+}
+
+// ===== INIT =====
+updateNav();
+renderMov();
+renderSilaba();
+iniciarMemoria();
+iniciarLR();
+</script>
+</body>
+</html>

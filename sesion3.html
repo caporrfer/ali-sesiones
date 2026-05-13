@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sesión 3 — La Fiesta de los Sonidos 🎤</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --naranja: #FF6B35; --amarillo: #FFD93D; --verde: #6BCB77;
+    --azul: #4D96FF; --rosa: #FF6B9D; --morado: #C77DFF;
+    --cian: #00C9FF; --rojo: #FF4757; --fondo: #FFF8EE; --texto: #2D2D2D;
+    --principal: #9B59B6; --principal2: #A855F7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito', sans-serif; background: var(--fondo); color: var(--texto); min-height: 100vh; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0;
+    background-image: radial-gradient(circle at 10% 20%, rgba(155,89,182,0.09) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(0,201,255,0.08) 0%, transparent 40%),
+      radial-gradient(circle at 50% 50%, rgba(107,203,119,0.06) 0%, transparent 50%);
+    pointer-events: none; z-index: 0; }
+  .contenedor { max-width: 880px; margin: 0 auto; padding: 24px 20px 80px; position: relative; z-index: 1; }
+
+  .header { text-align: center; margin-bottom: 26px; animation: bajar 0.6s ease both; }
+  .header h1 { font-family: 'Baloo 2', cursive; font-size: clamp(1.8rem,6vw,3rem); font-weight: 800;
+    background: linear-gradient(135deg, var(--principal), var(--morado), var(--cian));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1.2; }
+  .header p { font-size: 1rem; color: #666; margin-top: 6px; font-weight: 700; }
+  .emoji-fila { font-size: 1.7rem; letter-spacing: 4px; margin-top: 7px; animation: pulso 2s infinite; }
+
+  .progreso-wrap { background: #fff; border-radius: 22px; padding: 13px 20px; margin-bottom: 18px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.07); display: flex; align-items: center; gap: 13px; }
+  .progreso-wrap > span { font-weight: 900; font-size: 0.88rem; color: var(--principal); white-space: nowrap; }
+  .barra-fondo { flex: 1; height: 17px; background: #F0E8FF; border-radius: 20px; overflow: hidden; }
+  .barra-relleno { height: 100%; background: linear-gradient(90deg, var(--principal), var(--morado)); border-radius: 20px; width: 0%; transition: width 0.6s cubic-bezier(0.34,1.56,0.64,1); }
+  .estrellas-total { font-size: 1.1rem; font-weight: 900; color: var(--amarillo); text-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+
+  .mini-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; justify-content: center; }
+  .mini-btn { width: 36px; height: 36px; border-radius: 50%; border: 3px solid #E8D8FF; background: white;
+    font-weight: 900; font-size: 0.82rem; cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; color: #aaa; }
+  .mini-btn.hecha { background: var(--verde); border-color: var(--verde); color: white; }
+  .mini-btn.actual { background: var(--principal); border-color: var(--principal); color: white; transform: scale(1.15); }
+
+  .actividad { background: #fff; border-radius: 26px; padding: 28px 24px; margin-bottom: 20px;
+    box-shadow: 0 6px 28px rgba(0,0,0,0.08); border-left: 8px solid var(--principal);
+    display: none; animation: aparecer 0.45s ease both; position: relative; overflow: hidden; }
+  .actividad::after { content: ''; position: absolute; top: -30px; right: -30px; width: 110px; height: 110px; border-radius: 50%; opacity: 0.06; }
+  .actividad.activa { display: block; }
+  .actividad.color-naranja { border-color: var(--naranja); } .actividad.color-naranja::after { background: var(--naranja); }
+  .actividad.color-verde   { border-color: var(--verde); }   .actividad.color-verde::after   { background: var(--verde); }
+  .actividad.color-rosa    { border-color: var(--rosa); }    .actividad.color-rosa::after    { background: var(--rosa); }
+  .actividad.color-morado  { border-color: var(--morado); }  .actividad.color-morado::after  { background: var(--morado); }
+  .actividad.color-amarillo{ border-color: var(--amarillo); } .actividad.color-amarillo::after{ background: var(--amarillo); }
+  .actividad.color-cian    { border-color: var(--cian); }    .actividad.color-cian::after    { background: var(--cian); }
+  .actividad.color-azul    { border-color: var(--azul); }    .actividad.color-azul::after    { background: var(--azul); }
+
+  .etiqueta-actividad { display: inline-flex; align-items: center; gap: 5px; font-size: 0.73rem; font-weight: 900;
+    text-transform: uppercase; letter-spacing: 1.4px; padding: 4px 13px; border-radius: 50px; margin-bottom: 11px; color: white; }
+  .etiqueta-actividad.naranja { background: var(--naranja); }
+  .etiqueta-actividad.verde   { background: var(--verde); }
+  .etiqueta-actividad.rosa    { background: var(--rosa); }
+  .etiqueta-actividad.morado  { background: var(--morado); }
+  .etiqueta-actividad.azul    { background: var(--azul); }
+  .etiqueta-actividad.cian    { background: var(--cian); color: #1a1a1a; }
+  .etiqueta-actividad.amarillo{ background: var(--amarillo); color: #1a1a1a; }
+  .etiqueta-actividad.principal { background: var(--principal); }
+
+  .actividad h2 { font-family: 'Baloo 2', cursive; font-size: 1.5rem; font-weight: 800; margin-bottom: 9px; line-height: 1.25; }
+  .instruccion { background: var(--fondo); border-radius: 13px; padding: 12px 16px; margin-bottom: 16px; font-size: 0.98rem; font-weight: 700; line-height: 1.6; border: 2px dashed #E8D5B0; }
+  .tiempo-badge { display: inline-flex; align-items: center; gap: 5px; background: #F0E8FF; color: var(--principal); font-weight: 900; font-size: 0.8rem; padding: 3px 11px; border-radius: 50px; margin-bottom: 13px; }
+
+  /* SONIDO GRANDE */
+  .sonido-grande { text-align: center; background: linear-gradient(135deg,#F5E8FF,#E8F0FF); border-radius: 20px; padding: 24px 16px; margin-bottom: 16px; }
+  .letra-fonema { font-family: 'Baloo 2', cursive; font-size: 5rem; font-weight: 800; line-height: 1;
+    background: linear-gradient(135deg, var(--principal), var(--morado));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .psicologo-dice { display: inline-block; background: #FFF3CD; border: 2px dashed #F0A500; border-radius: 12px;
+    padding: 8px 16px; font-size: 0.9rem; font-weight: 800; color: #7B5800; margin-top: 8px; }
+
+  /* BOTÓN AUDIO */
+  .btn-audio { background: linear-gradient(135deg, var(--principal), var(--morado)); color: white; border: none;
+    border-radius: 50px; padding: 9px 18px; font-size: 1rem; cursor: pointer; font-family: 'Nunito', sans-serif;
+    font-weight: 900; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;
+    box-shadow: 0 3px 12px rgba(155,89,182,0.3); }
+  .btn-audio:hover { transform: scale(1.05); }
+  .btn-audio.grande { padding: 14px 28px; font-size: 1.2rem; }
+
+  /* OPCIONES M/P */
+  .opciones-mp { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+  .btn-mp { width: 110px; height: 110px; border-radius: 22px; border: 4px solid transparent;
+    font-family: 'Baloo 2', cursive; font-size: 3.5rem; font-weight: 800; cursor: pointer;
+    transition: all 0.2s; display: flex; align-items: center; justify-content: center; color: white; }
+  .btn-mp.m { background: linear-gradient(135deg, #FF6B35, #FFD93D); }
+  .btn-mp.p { background: linear-gradient(135deg, #4D96FF, #00C9FF); }
+  .btn-mp:hover { transform: scale(1.08); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+  .btn-mp:disabled { opacity: 0.5; transform: none; pointer-events: none; }
+
+  /* OPCIONES VOCALES */
+  .opciones-vocales { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+  .btn-vocal { width: 70px; height: 70px; border-radius: 16px; border: 3px solid #E0E0FF;
+    font-family: 'Baloo 2', cursive; font-size: 2rem; font-weight: 800; cursor: pointer;
+    transition: all 0.2s; background: white; color: var(--principal); }
+  .btn-vocal:hover { transform: scale(1.1); border-color: var(--principal); background: #F5E8FF; }
+
+  /* TARJETA MOVIMIENTO */
+  .tarjeta-movimiento { text-align: center; padding: 24px; background: linear-gradient(135deg,#F5E8FF,#E8F0FF); border-radius: 20px; margin-bottom: 16px; }
+  .emoji-grande { font-size: 4rem; display: block; margin-bottom: 9px; animation: rebotar 1s infinite; }
+  .tarjeta-movimiento h3 { font-family: 'Baloo 2', cursive; font-size: 1.3rem; font-weight: 800; color: var(--principal); margin-bottom: 5px; }
+  .tarjeta-movimiento p { font-size: 0.97rem; font-weight: 700; color: #555; }
+
+  /* VISUAL */
+  .visual-box { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .visual-item { flex: 1; min-width: 100px; background: white; border-radius: 16px; padding: 14px; text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.07); border: 3px solid transparent; cursor: pointer; transition: all 0.2s; }
+  .visual-item:hover { transform: translateY(-3px); }
+  .visual-item .icon { font-size: 2.6rem; display: block; margin-bottom: 6px; }
+  .visual-item .label { font-weight: 800; font-size: 0.9rem; }
+  .visual-item.seleccionado { border-color: var(--verde); background: #E8F5E9; }
+  .visual-item.incorrecto { border-color: var(--naranja); background: #FFF3E0; }
+
+  /* SÍ / NO */
+  .opciones-sino { display: flex; gap: 16px; justify-content: center; margin-bottom: 16px; }
+  .btn-sino { flex: 1; max-width: 140px; padding: 20px 10px; border-radius: 18px; border: 4px solid transparent;
+    font-family: 'Baloo 2', cursive; font-size: 1.6rem; font-weight: 800; cursor: pointer; transition: all 0.2s; }
+  .btn-sino.si { background: #E8F5E9; border-color: var(--verde); color: #2E7D32; }
+  .btn-sino.no { background: #FFF3E0; border-color: var(--naranja); color: #E65100; }
+  .btn-sino:hover { transform: scale(1.06); box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+
+  /* MEMORIA */
+  .tarjetas-grid-mem { display: grid; grid-template-columns: repeat(4,1fr); gap: 9px; margin-bottom: 16px; }
+  .tarjeta-mem { aspect-ratio: 1; border-radius: 13px; border: 3px solid #E8D8FF; background: #F5E8FF; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; cursor: pointer; transition: all 0.25s; user-select: none; flex-direction: column; gap: 2px; }
+  .tarjeta-mem .cara-oculta { display: block; }
+  .tarjeta-mem .cara-visible { display: none; font-size: 1rem; font-weight: 800; text-align: center; padding: 2px; }
+  .tarjeta-mem.volteada { background: #EEF4FF; border-color: var(--azul); }
+  .tarjeta-mem.volteada .cara-oculta { display: none; }
+  .tarjeta-mem.volteada .cara-visible { display: flex; flex-direction: column; align-items: center; }
+  .tarjeta-mem.pareada { background: #E8F5E9; border-color: var(--verde); pointer-events: none; }
+  .tarjeta-mem.pareada .cara-oculta { display: none; }
+  .tarjeta-mem.pareada .cara-visible { display: flex; flex-direction: column; align-items: center; }
+
+  /* CONSTRUCCIÓN */
+  .construye-card { background: linear-gradient(135deg,#F5E8FF,#E8F0FF); border-radius: 20px; padding: 22px; text-align: center; margin-bottom: 16px; }
+  .construye-hueco { font-family: 'Baloo 2', cursive; font-size: 2.4rem; font-weight: 800; color: #555; margin-bottom: 14px; letter-spacing: 3px; }
+  .construye-hueco span { color: var(--principal); background: #F5E8FF; border-radius: 8px; padding: 0 6px; }
+  .opciones-construye { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-silaba { padding: 14px 22px; border-radius: 16px; border: 3px solid var(--principal); background: white;
+    font-family: 'Baloo 2', cursive; font-size: 1.5rem; font-weight: 800; color: var(--principal);
+    cursor: pointer; transition: all 0.2s; }
+  .btn-silaba:hover { background: #F5E8FF; transform: scale(1.05); }
+
+  /* SIMÓN VOCALES */
+  .vocales-grid { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+  .vocal-simon { width: 76px; height: 76px; border-radius: 16px; border: 4px solid #E8D8FF;
+    font-family: 'Baloo 2', cursive; font-size: 2.2rem; font-weight: 800; cursor: pointer;
+    transition: all 0.15s; background: white; color: var(--principal); display: flex; align-items: center; justify-content: center; }
+  .vocal-simon.highlight { background: var(--principal); color: white; border-color: var(--principal); transform: scale(1.18); box-shadow: 0 0 22px rgba(155,89,182,0.5); }
+  .vocal-simon.pulsada { background: #F5E8FF; border-color: var(--morado); transform: scale(1.08); }
+
+  /* BOTONES */
+  .btn-principal { display: inline-flex; align-items: center; gap: 7px; background: linear-gradient(135deg,var(--principal),var(--morado)); color: white; border: none; border-radius: 50px; padding: 13px 26px; font-size: 1rem; font-weight: 900; cursor: pointer; transition: all 0.2s; font-family: 'Nunito', sans-serif; box-shadow: 0 5px 16px rgba(155,89,182,0.3); }
+  .btn-principal:hover { transform: translateY(-2px); box-shadow: 0 7px 22px rgba(155,89,182,0.4); }
+  .btn-secundario { display: inline-flex; align-items: center; gap: 7px; background: white; color: var(--principal); border: 3px solid var(--principal); border-radius: 50px; padding: 11px 22px; font-size: 0.93rem; font-weight: 900; cursor: pointer; transition: all 0.2s; font-family: 'Nunito', sans-serif; }
+  .btn-secundario:hover { background: #F5E8FF; }
+  .botones-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+
+  /* FEEDBACK */
+  .feedback { display: none; border-radius: 13px; padding: 13px 17px; margin-bottom: 13px; font-weight: 800; font-size: 0.95rem; animation: aparecer 0.4s ease both; }
+  .feedback.bien { background: #E8F5E9; color: #2E7D32; border: 2px solid var(--verde); display: flex; align-items: center; gap: 7px; }
+  .feedback.refuerzo { background: #FFF3E0; color: #E65100; border: 2px solid var(--naranja); display: flex; align-items: center; gap: 7px; }
+
+  /* PALABRA DESTACADA */
+  .palabra-display { text-align: center; background: linear-gradient(135deg,#F5E8FF,#EEF4FF); border-radius: 18px; padding: 20px; margin-bottom: 14px; }
+  .palabra-texto { font-family: 'Baloo 2', cursive; font-size: 3rem; font-weight: 800; color: var(--principal); letter-spacing: 3px; display: block; margin-bottom: 10px; }
+
+  /* PANTALLA FIN */
+  .pantalla-fin { display: none; text-align: center; padding: 40px 18px; animation: aparecer 0.6s ease both; }
+  .pantalla-fin h2 { font-family: 'Baloo 2', cursive; font-size: 2.4rem; font-weight: 800;
+    background: linear-gradient(135deg,var(--principal),var(--morado)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 12px; }
+  .estrellas-fin { font-size: 3.2rem; margin: 16px 0; display: block; animation: pulso 1s infinite; }
+  .resumen-fin { background: white; border-radius: 20px; padding: 20px; margin: 18px 0; box-shadow: 0 5px 18px rgba(0,0,0,0.07); font-size: 1.02rem; font-weight: 700; line-height: 2; }
+
+  .nota-docente { background: linear-gradient(135deg,#F5E8FF,#F0F4FF); border-radius: 16px; padding: 16px 20px; margin-top: 20px; border-left: 5px solid var(--principal); font-size: 0.86rem; line-height: 1.8; color: #444; }
+  .nota-docente h4 { font-weight: 900; color: var(--principal); margin-bottom: 6px; font-size: 0.92rem; }
+
+  .confetti-particle { position: fixed; width: 10px; height: 10px; border-radius: 2px; pointer-events: none; z-index: 9999; animation: cae 2s ease-out forwards; }
+
+  /* LEON RUGIDO */
+  .leon-wrap { text-align: center; margin-bottom: 16px; }
+  .leon-emoji { font-size: 6rem; display: block; transition: transform 0.1s; cursor: pointer; user-select: none; }
+  .leon-emoji.rugiendo { transform: scale(1.2); filter: drop-shadow(0 0 12px rgba(255,165,0,0.8)); }
+  .btn-rugir { background: linear-gradient(135deg, #FF6B35, #FFD93D); color: white; border: none; border-radius: 50px;
+    padding: 16px 32px; font-size: 1.1rem; font-weight: 900; cursor: pointer; font-family: 'Nunito', sans-serif;
+    box-shadow: 0 5px 18px rgba(255,107,53,0.35); transition: all 0.2s; }
+  .btn-rugir:hover { transform: scale(1.05); }
+  .btn-rugir:active { transform: scale(0.97); }
+
+  @keyframes bajar { from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:translateY(0);} }
+  @keyframes aparecer { from{opacity:0;transform:scale(0.96);}to{opacity:1;transform:scale(1);} }
+  @keyframes pulso { 0%,100%{transform:scale(1);}50%{transform:scale(1.07);} }
+  @keyframes rebotar { 0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);} }
+  @keyframes celebrar { 0%{transform:scale(1);}50%{transform:scale(1.04);}100%{transform:scale(1);} }
+  @keyframes cae { 0%{transform:translateY(-50px) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;} }
+  @keyframes vibrar { 0%,100%{transform:translateX(0);}25%{transform:translateX(-4px);}75%{transform:translateX(4px);} }
+
+  @media(max-width:560px){
+    .btn-mp{width:90px;height:90px;font-size:2.8rem;}
+    .btn-vocal{width:58px;height:58px;font-size:1.6rem;}
+    .tarjetas-grid-mem{grid-template-columns:repeat(4,1fr);}
+    .vocal-simon{width:62px;height:62px;font-size:1.8rem;}
+  }
+</style>
+</head>
+<body>
+<div class="contenedor">
+
+  <div class="header">
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:5px;text-decoration:none;background:#F5E8FF;color:var(--principal);border:2px solid var(--principal);border-radius:50px;padding:5px 14px;font-weight:900;font-size:0.85rem;margin-bottom:10px;">⬅️ Menú</a>
+    <h1>La Fiesta de los Sonidos 🎤</h1>
+    <p>Sesión 3 · 10 actividades · ¡Tus sonidos son mágicos! ✨</p>
+    <div class="emoji-fila">🦁 🎤 🐸 🍎 🌈 🎵 🐍 🦋 ⭐ 🎊</div>
+  </div>
+
+  <div class="progreso-wrap">
+    <span>🎵 Avance</span>
+    <div class="barra-fondo"><div class="barra-relleno" id="barraProgreso"></div></div>
+    <div class="estrellas-total">⭐ <span id="puntaje">0</span></div>
+  </div>
+
+  <div class="mini-nav" id="miniNav">
+    <button class="mini-btn actual" onclick="irA(1)">1</button>
+    <button class="mini-btn" onclick="irA(2)">2</button>
+    <button class="mini-btn" onclick="irA(3)">3</button>
+    <button class="mini-btn" onclick="irA(4)">4</button>
+    <button class="mini-btn" onclick="irA(5)">5</button>
+    <button class="mini-btn" onclick="irA(6)">6</button>
+    <button class="mini-btn" onclick="irA(7)">7</button>
+    <button class="mini-btn" onclick="irA(8)">8</button>
+    <button class="mini-btn" onclick="irA(9)">9</button>
+    <button class="mini-btn" onclick="irA(10)">10</button>
+  </div>
+
+  <!-- ACT 1: DESPIERTA TU BOCA -->
+  <div class="actividad activa color-naranja" id="act1">
+    <span class="etiqueta-actividad naranja">🏃 Actividad 1 de 10</span>
+    <div class="tiempo-badge">⏱️ 3 minutos</div>
+    <h2>¡Despierta tu boca! 👄</h2>
+    <div class="instruccion">¡Antes de jugar con los sonidos, calentamos la boca! Haz cada ejercicio con el psicólogo. Pulsa 🔊 para escuchar cómo suena.</div>
+    <div class="tarjeta-movimiento">
+      <span class="emoji-grande" id="emojiMov1">👄</span>
+      <h3 id="tituloMov1">¡Cierra los labios: mmmm!</h3>
+      <p id="descMov1">Cierra la boca y haz el sonido "mmmm" 5 veces. ¡Sientes las cosquillas en los labios!</p>
+      <div style="margin-top:12px;">
+        <button class="btn-audio" id="btnAudioMov" onclick="decirMov()">🔊 Escuchar</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap;">
+      <button class="btn-secundario" onclick="anteriorMov1()">⬅️ Anterior</button>
+      <button class="btn-principal" onclick="siguienteMov1()">Siguiente ➡️</button>
+    </div>
+    <div id="finMov1" style="display:none;margin-top:13px;"><div class="feedback bien">🎉 ¡Tu boca está lista para la fiesta de los sonidos!</div></div>
+    <div class="botones-nav" id="nav1" style="display:none;">
+      <button class="btn-principal" onclick="irA(2)">Siguiente actividad ➡️</button>
+    </div>
+    <div class="nota-docente"><h4>📋 Nota para el psicólogo:</h4>Ejercicios de praxias buco-faciales para activar la conciencia articulatoria. Los sonidos M y P son bilabiales — sentir los labios cerrarse es clave para discriminarlos.</div>
+  </div>
+
+  <!-- ACT 2: M o P -->
+  <div class="actividad color-azul" id="act2">
+    <span class="etiqueta-actividad azul">👂 Actividad 2 de 10</span>
+    <div class="tiempo-badge">⏱️ 5 minutos</div>
+    <h2>¿Empieza por M o por P? 🤔</h2>
+    <div class="instruccion">Escucha la palabra y di en voz alta el primer sonido. Después pulsa la letra correcta. ¡Primero escucha bien!</div>
+
+    <div class="sonido-grande" style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:center;gap:20px;margin-bottom:8px;">
+        <div style="text-align:center;">
+          <div class="letra-fonema">M</div>
+          <span class="psicologo-dice">Psicólogo dice: "mmm"</span>
+        </div>
+        <div style="text-align:center;">
+          <div class="letra-fonema" style="background:linear-gradient(135deg,var(--azul),var(--cian));-webkit-background-clip:text;background-clip:text;">P</div>
+          <span class="psicologo-dice">Psicólogo dice: "p, p, p"</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="palabra-display" id="palabraDisplay2">
+      <span class="palabra-texto" id="palabraTexto2">🎲</span>
+      <button class="btn-audio grande" onclick="decir(palabrasMP[mpIdx].pal)">🔊 Escuchar palabra</button>
+    </div>
+    <div style="text-align:center;font-size:0.85rem;color:#888;font-weight:700;margin-bottom:12px;" id="mpContador">Palabra 1 de 8</div>
+
+    <div class="opciones-mp">
+      <button class="btn-mp m" id="btnM" onclick="elegirMP('M')">M</button>
+      <button class="btn-mp p" id="btnP" onclick="elegirMP('P')">P</button>
+    </div>
+    <div class="feedback" id="fb2"></div>
+
+    <div class="botones-nav">
+      <button class="btn-secundario" onclick="irA(1)">⬅️ Atrás</button>
+      <button class="btn-principal" onclick="irA(3)">Siguiente ➡️</button>
+    </div>
+    <div class="nota-docente"><h4>📋 Nota para el psicólogo:</h4>M y P son ambas bilabiales — el contraste es la vibración (M es sonora, P es sorda). Pide al niño que ponga la mano en la garganta para notar la diferencia.</div>
+  </div>
+
+  <!-- ACT 3: VOCALES INICIALES -->
+  <div class="actividad color-verde" id="act3">
+    <span class="etiqueta-actividad verde">🎵 Actividad 3 de 10</span>
+    <div class="tiempo-badge">⏱️ 4 minutos</div>
+    <h2>¡Caza la vocal! 🎯</h2>
+    <div class="instruccion">Escucha la palabra. ¿Por qué vocal empieza? Pulsa esa vocal. ¡Di la palabra en voz alta y escucha el primer sonido!</div>
+
+    <div class="sonido-grande" style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:center;gap:8px;font-family:'Baloo 2',cursive;font-size:2.4rem;font-weight:800;">
+        <span style="color:#E74C3C;">A</span><span style="color:#E67E22;">E</span><span style="color:#27AE60;">I</span><span style="color:#2980B9;">O</span><span style="color:#8E44AD;">U</span>
+      </div>
+      <button class="btn-audio" onclick="decir('a, e, i, o, u')" style="margin-top:8px;">🔊 Las vocales</button>
+    </div>
+
+    <div class="palabra-display" id="palabraDisplay3">
+      <span class="palabra-texto" id="palabraTexto3">🎲</span>
+      <button class="btn-audio grande" onclick="decir(vocalesData[vIdx].pal)">🔊 Escuchar</button>
+    </div>
+    <div style="text-align:center;font-size:0.85rem;color:#888;font-weight:700;margin-bottom:12px;" id="vContador">Palabra 1 de 6</div>
+
+    <div class="opciones-vocales" id="botonesVocales">
+      <button class="btn-vocal" style="color:#E74C3C;border-color:#E74C3C;" onclick="elegirVocal('A')">A</button>
+      <button class="btn-vocal" style="color:#E67E22;border-color:#E67E22;" onclick="elegirVocal('E')">E</button>
+      <button class="btn-vocal" style="color:#27AE60;border-color:#27AE60;" onclick="elegirVocal('I')">I</button>
+      <button class="btn-vocal" style="color:#2980B9;border-color:#2980B9;" onclick="elegirVocal('O')">O</button>
+      <button class="btn-vocal" style="color:#8E44AD;border-color:#8E44AD;" onclick="elegirVocal('U')">U</button>
+    </div>
+    <div class="feedback" id="fb3"></div>
+
+    <div class="botones-nav">
+      <button class="btn-secundario" onclick="irA(2)">⬅️ Atrás</button>
+      <button class="btn-principal" onclick="irA(4)">Siguiente ➡️</button>
+    </div>
+    <div class="nota-docente"><h4>📋 Nota para el psicólogo:</h4>Las vocales son el núcleo silábico. Identificar la vocal inicial es el primer paso para la segmentación fonémica. Pide al niño que exagere la boca al decir la vocal.</div>
+  </div>
+
+  <!-- ACT 4: EL LEÓN RRR -->
+  <div class="actividad color-rosa" id="act4">
+    <span class="etiqueta-actividad rosa">🦁 Actividad 4 de 10</span>
+    <div class="tiempo-badge">⏱️ 5 minutos</div>
+    <h2>¡El León que Ruge! 🦁</h2>
+    <div class="instruccion">Primero: ¡sé un león! Mantén pulsado el botón para rugir con el sonido <strong>RRRR</strong>. Luego marca las palabras que llevan la R.</div>
+
+    <div class="leon-wrap">
+      <span class="leon-emoji" id="leonEmoji">🦁</span>
+      <div style="margin:12px 0;">
+        <span class="psicologo-dice" style="font-size:1rem;">Psicólogo dice: "rrrrr" (vibra la lengua)</span>
+      </div>
+      <button class="btn-rugir" id="btnRugir"
+        onmousedown="empezarRugido()" ontouchstart="empezarRugido()" onmouseup="pararRugido()" ontouchend="pararRugido()">
+        🦁 ¡MANTÉN PULSADO Y RUGE!
+      </button>
+      <div id="rugidoFb" style="display:none;margin-top:10px;" class="feedback bien">🦁 ¡RRRR! ¡Eres un gran León! +2 ⭐</div>
+    </div>
+
+    <p style="font-weight:900;color:var(--rosa);text-align:center;margin-bottom:12px;font-size:1.1rem;">Ahora: ¿cuáles llevan el sonido R?</p>
+    <div class="instruccion">Toca solo las palabras que tienen el sonido <strong>R</strong>. ¡Dícelas en voz alta! Pulsa 🔊 para escucharlas.</div>
+
+    <div id="palabrasR" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:16px;"></div>
+    <div class="feedback" id="fb4"></div>
+    <div id="btnVerR" style="display:none;margin-bottom:10px;">
+      <button class="btn-principal" onclick="verificarR()">✅ Verificar</button>
+    </div>
+
+    <div class="botones-nav">
+      <button class="btn-secundario" onclick="irA(3)">⬅️ Atrás</button>
+      <button class="btn-principal" onclick="irA(5)">Siguiente ➡️</button>
+    </div>
+    <div class="nota-docente"><h4>📋 Nota para el psicólogo:</h4>La R vibrante es uno de los sonidos de adquisición más tardía. El rugido activa la vibración lingual de forma lúdica. Para la R en posición inicial, la vibración es múltiple.</div>
+  </div>
+
+  <!-- ACT 5: MEMORIA DE SONIDOS -->
+  <div class="actividad color-morado" id="act5">
+    <span class="etiqueta-actividad morado">🃏 Actividad 5 de 10</span>
+    <div class="tiempo-badge">⏱️ 4 minutos</div>
+    <h2>¡Memoria de Sonidos! 🧠</h2>
+    <div class="instruccion">Busca las parejas: dos palabras que empiecen por el mismo sonido. Toca una carta, escúchala con 🔊, y encuentra su pareja. ¡4 pares escondidos!</div>
+
+    <div class="tarjetas-grid-mem" id="gridMemoria5"></div>
+    <div class="feedback" id="fb5"></div>
+    <div style="margin-bottom:13px;">
+      <button class="btn-secundario" onclick="iniciarMemoria5()">🔄 Mezclar de nuevo</button>
+    </div>
+
+    <div class="botones-nav">
+      <button class="btn-secundario" onclick="irA(4)">⬅️ Atrás</button>
+      <button class="btn-principal" onclick="irA(6)">Siguiente ➡️</button>
+    </div>
+    <div class="nota-docente"><h4>📋 Nota para el psicólogo:</h4>Pedir al niño que diga en voz alta el sonido inicial de cada carta al voltearla refuerza la conciencia fonémica y la memoria de trabajo verbal.</div>
+  </div>
+
+  <!-- ACT 6: ¿QUÉ DIBUJO ES? -->
+  <div class="actividad color-cian" id="act6">
+    <span class="etiqueta-actividad cian">🎨 Actividad 6 de 10</span>
+    <div class="tiempo-badge">⏱️ 4 minutos</div>
+    <h2>¿Qué dibujo es? 🖼️</h2>
+    <div class="instruccion">¡Escucha la palabra y toca el dibujo correcto! Pulsa 🔊 para oír de nuevo si hace falta.</div>
+
+    <div style="text-align:center;margin-bottom:10px;font-size:0.88rem;font-weight:800;color:#888;" id="act6Ronda">Ronda 1 de 7</div>
+    <div style="text-align:center;margin-bottom:12px;">
+      <button class="btn-audio grande" id="btnAudio6" onclick="decir(rondasDibujo[r6Idx].pal)">🔊 Escuchar palabra</button>
+    </div>
+
+    <div class="visual-box" id="visual6" style="justify-content:center;"></div>
+    <div class="feedback" id="fb6"></div>
+
+    <div class="botones-nav">
+      <button class="btn-secundario" onclick="irA(5)">⬅️ Atrás</button>
+      <button class="btn-principal" onclick="irA(7)">Siguiente ➡️</button>
+    </div>
+  </div>
+
+  <!-- ACT 7: ¿LLEVA R? -->
+  <div class="actividad color-amarillo" id="act7">
+    <span class="etiqueta-actividad amarillo">🔍 Actividad 7 de 10</span>
+    <div class="tiempo-badge">⏱️ 4 minutos</div>
+    <h2>¡Detecta la R! 🕵️</h2>
+    <div class="instruccion">Escucha la palabra. ¿Lleva el sonido R en <strong>algún sitio</strong>? No solo al principio, ¡también en medio o al final!</div>
+
+    <div class="palabra-display" id="palabraDisplay7">
+      <span class="palabra-texto" id="palabraTexto7">🎲</span>
+      <button class="btn-audio grande" onclick="decir(rDetect[r7Idx].pal)">🔊 Escuchar</button>
+    </div>
+    <div style="text-align:center;font-size:0.85rem;color:#888;font-weight:700;margin-bottom:12px;" id="r7Contador">Palabra 1 de 8</div>
+
+    <div class="opciones-sino">
+      <button class="btn-sino si" onclick="elegirSiNo(true)">✅ SÍ tiene R</button>
+      <button class="btn-sino no" onclick="elegirSiNo(false)">❌ NO tiene R</button>
+    </div>
+    <div class="feedback" id="fb7"></div>
+
+    <div class="botones-nav">
+      <button class="btn-secundario" onclick="irA(6)">⬅️ Atrás</button>
+      <button class="btn-principal" onclick="irA(8)">Siguiente ➡️</button>
+    </div>
+    <div class="nota-docente"><h4>📋 Nota para el psicólogo:</h4>La discriminación de la R en distintas posiciones (inicial, media, final) requiere mayor análisis fonémico. Pide al niño que diga la palabra despacio y señale dónde "suena la R".</div>
+  </div>
+
+  <!-- ACT 8: CONSTRUYE LA PALABRA -->
+  <div class="actividad color-azul" id="act8">
+    <span class="etiqueta-actividad azul">🧱 Actividad 8 de 10</span>
+    <div class="tiempo-badge">⏱️ 4 minutos</div>
+    <h2>¡Construye la Palabra! 🧱</h2>
+    <div class="instruccion">Falta la primera parte de la palabra. Elige la sílaba correcta. ¡Pulsa cada opción para escuchar cómo suena!</div>
+
+    <div class="construye-card" id="construyeCard">
+      <div class="construye-hueco"><span id="construyeHueco">?</span><span id="construyeFinal">—</span></div>
+      <div style="font-size:2rem;margin-bottom:10px;" id="construyeEmoji">🎲</div>
+      <div style="font-size:0.85rem;color:#888;font-weight:700;margin-bottom:14px;" id="construyeContador">Palabra 1 de 5</div>
+      <div class="opciones-construye" id="opcionesConstruye"></div>
+    </div>
+    <div class="feedback" id="fb8"></div>
+
+    <div class="botones-nav">
+      <button class="btn-secundario" onclick="irA(7)">⬅️ Atrás</button>
+      <button class="btn-principal" onclick="irA(9)">Siguiente ➡️</button>
+    </div>
+    <div class="nota-docente"><h4>📋 Nota para el psicólogo:</h4>La síntesis silábica (unir sílabas para formar la palabra) trabaja la ruta fonológica de acceso léxico — fundamental para la lectura fluida.</div>
+  </div>
+
+  <!-- ACT 9: ECO DE VOCALES -->
+  <div class="actividad color-morado" id="act9">
+    <span class="etiqueta-actividad morado">🎶 Actividad 9 de 10</span>
+    <div class="tiempo-badge">⏱️ 4 minutos</div>
+    <h2>¡Eco de Vocales! 🎶</h2>
+    <div class="instruccion">¡Vas a escuchar unas vocales y luego las repites tú tocando los botones en el mismo orden! Empieza fácil y cada vez hay más.</div>
+
+    <div style="text-align:center;margin-bottom:12px;font-size:0.92rem;font-weight:800;color:var(--principal);" id="ecoEstado">Pulsa ▶️ Escuchar para empezar</div>
+    <div style="text-align:center;margin-bottom:14px;font-size:0.88rem;color:#888;font-weight:700;" id="ecoRonda">Ronda 1 de 4</div>
+
+    <div class="vocales-grid" id="vocalesGrid">
+      <button class="vocal-simon" id="vs-A" onclick="ecoClick('A')" style="color:#E74C3C;border-color:#E74C3C;">A</button>
+      <button class="vocal-simon" id="vs-E" onclick="ecoClick('E')" style="color:#E67E22;border-color:#E67E22;">E</button>
+      <button class="vocal-simon" id="vs-I" onclick="ecoClick('I')" style="color:#27AE60;border-color:#27AE60;">I</button>
+      <button class="vocal-simon" id="vs-O" onclick="ecoClick('O')" style="color:#2980B9;border-color:#2980B9;">O</button>
+      <button class="vocal-simon" id="vs-U" onclick="ecoClick('U')" style="color:#8E44AD;border-color:#8E44AD;">U</button>
+    </div>
+
+    <div style="text-align:center;margin:14px 0;">
+      <button class="btn-principal" id="ecoBtn" onclick="iniciarEco()">▶️ Escuchar</button>
+    </div>
+
+    <div class="feedback" id="fb9"></div>
+    <div class="botones-nav">
+      <button class="btn-secundario" onclick="irA(8)">⬅️ Atrás</button>
+      <button class="btn-principal" onclick="irA(10)">Siguiente ➡️</button>
+    </div>
+    <div class="nota-docente"><h4>📋 Nota para el psicólogo:</h4>La memoria fonológica secuencial es predictor clave de la lectura. El eco de vocales trabaja la memoria de trabajo verbal en modo auditivo-motor.</div>
+  </div>
+
+  <!-- ACT 10: PREMIO FINAL -->
+  <div class="actividad color-rosa" id="act10">
+    <span class="etiqueta-actividad rosa">🏆 Actividad 10 de 10</span>
+    <div class="tiempo-badge">⏱️ 3 minutos</div>
+    <h2>¡Última actividad! 🎊</h2>
+    <div class="instruccion">¡Lo hiciste increíble! Escucha un sonido y di una palabra que empiece así. El psicólogo apunta si lo consigues.</div>
+
+    <div style="display:flex;flex-direction:column;gap:13px;margin-bottom:18px;" id="retosFinales"></div>
+
+    <div class="instruccion" style="text-align:center;margin-top:8px;">
+      😊 ¿Cómo te sientes después de la sesión?
+    </div>
+    <div class="visual-box" id="visual10c" style="justify-content:center;">
+      <div class="visual-item" style="max-width:100px;" onclick="elegirEmocion(this,'visual10c')"><span class="icon">😄</span><div class="label">¡Super bien!</div></div>
+      <div class="visual-item" style="max-width:100px;" onclick="elegirEmocion(this,'visual10c')"><span class="icon">🙂</span><div class="label">Bien</div></div>
+      <div class="visual-item" style="max-width:100px;" onclick="elegirEmocion(this,'visual10c')"><span class="icon">😐</span><div class="label">Regular</div></div>
+      <div class="visual-item" style="max-width:100px;" onclick="elegirEmocion(this,'visual10c')"><span class="icon">😔</span><div class="label">Cansado</div></div>
+    </div>
+
+    <div style="margin-top:20px;text-align:center;">
+      <button class="btn-principal" style="background:linear-gradient(135deg,var(--rosa),var(--morado));font-size:1.1rem;padding:16px 32px;" onclick="terminarSesion()">🏆 ¡Terminar sesión!</button>
+    </div>
+    <div class="botones-nav">
+      <button class="btn-secundario" onclick="irA(9)">⬅️ Atrás</button>
+    </div>
+  </div>
+
+  <!-- PANTALLA FIN -->
+  <div class="pantalla-fin" id="pantFin">
+    <span class="estrellas-fin" id="estrellasFin">⭐⭐⭐⭐⭐</span>
+    <h2 id="tituloFin">¡Lo lograste!</h2>
+    <p style="font-size:1.1rem;font-weight:700;color:#555;margin-bottom:13px;" id="subtituloFin"></p>
+    <div class="resumen-fin">
+      <div>⭐ Estrellas conseguidas: <strong id="puntajeFin">0</strong></div>
+      <div>✅ Actividades completadas: <strong>10 de 10</strong></div>
+      <div>🎤 ¡Tus sonidos son increíbles!</div>
+    </div>
+    <div style="background:linear-gradient(135deg,#F5E8FF,#E8F0FF);border-radius:17px;padding:17px 20px;margin-bottom:20px;text-align:left;">
+      <p style="font-weight:900;color:var(--principal);margin-bottom:8px;font-size:0.98rem;">🌟 Hoy trabajaste:</p>
+      <p style="font-weight:700;line-height:2;color:#444;">
+        ✔️ Sonidos M y P — ¡bilabiales campeones!<br>
+        ✔️ Las 5 vocales — A, E, I, O, U<br>
+        ✔️ Sonido R — el rugido del león<br>
+        ✔️ Memoria fonológica — recordar sonidos<br>
+        ✔️ Conciencia fonémica — oír sonidos dentro de palabras<br>
+        ✔️ Síntesis silábica — construir palabras ✨
+      </p>
+    </div>
+    <button class="btn-principal" onclick="reiniciarSesion()">🔄 Hacer la sesión de nuevo</button>
+    <br><br>
+    <a href="index.html" class="btn-secundario" style="display:inline-flex;text-decoration:none;">🏠 Volver al menú</a>
+  </div>
+
+</div>
+
+<script>
+// ===== TTS =====
+function decir(texto, opts) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(texto);
+  u.lang = 'es-ES';
+  u.rate = (opts && opts.rate) ? opts.rate : 0.82;
+  u.pitch = (opts && opts.pitch) ? opts.pitch : 1.1;
+  speechSynthesis.speak(u);
+}
+
+// ===== ESTADO =====
+let puntaje = 0, actividadActual = 1;
+const TOTAL = 10;
+const hechas = new Set();
+
+// ===== ACT 1: BOCA =====
+const movs1 = [
+  {emoji:'👄', titulo:'¡Cierra los labios: mmmm!', desc:'Cierra la boca y haz el sonido "mmmm" 5 veces. ¡Sientes las cosquillas en los labios!', audio:'mmmm, mmmm, mmmm'},
+  {emoji:'💥', titulo:'¡Explota los labios: pa pa pa!', desc:'Abre y cierra los labios rápido diciendo "pa, pa, pa" 8 veces. ¡Como palomitas!', audio:'pa, pa, pa, pa, pa'},
+  {emoji:'😮', titulo:'¡Las vocales con bocaza!', desc:'Abre la boca muy grande y di muy despacio: A... E... I... O... U... ¡3 veces!', audio:'aaaa, eeee, iiii, oooo, uuuu'},
+  {emoji:'🦁', titulo:'¡Vibra como el león: rrrr!', desc:'Pon la lengua detrás de los dientes y di "rrrr". ¡Como un motor o un rugido!', audio:'rrrr, rrrr, rrrr'},
+  {emoji:'🫧', titulo:'¡Sopla globos!', desc:'Toma aire muy despacio por la nariz y sopla muy suave por la boca 5 veces. ¡Como si soplaras velas!', audio:'muy bien, ahora sopla suave'}
+];
+let idxMov1 = 0;
+
+function decirMov() { decir(movs1[idxMov1].audio); }
+function siguienteMov1() {
+  if (idxMov1 < movs1.length - 1) { idxMov1++; renderMov1(); }
+  else {
+    document.getElementById('finMov1').style.display = 'block';
+    document.getElementById('nav1').style.display = 'flex';
+    sumarP(5); hechas.add(1); updateNav();
+    decir('¡Fantástico! Tu boca está lista para la fiesta de los sonidos.');
+  }
+}
+function anteriorMov1() { if (idxMov1 > 0) { idxMov1--; renderMov1(); } }
+function renderMov1() {
+  const m = movs1[idxMov1];
+  document.getElementById('emojiMov1').textContent = m.emoji;
+  document.getElementById('tituloMov1').textContent = m.titulo;
+  document.getElementById('descMov1').textContent = m.desc;
+}
+
+// ===== ACT 2: M o P =====
+const palabrasMP = [
+  {pal:'mesa', letra:'M', emoji:'🪑'},
+  {pal:'perro', letra:'P', emoji:'🐶'},
+  {pal:'mariposa', letra:'M', emoji:'🦋'},
+  {pal:'paloma', letra:'P', emoji:'🕊️'},
+  {pal:'mano', letra:'M', emoji:'🖐️'},
+  {pal:'pelota', letra:'P', emoji:'⚽'},
+  {pal:'manzana', letra:'M', emoji:'🍎'},
+  {pal:'papá', letra:'P', emoji:'👨'},
+];
+let mpIdx = 0, mpPuntos = 0;
+
+function renderMP() {
+  if (mpIdx >= palabrasMP.length) return;
+  const w = palabrasMP[mpIdx];
+  document.getElementById('palabraTexto2').textContent = w.emoji + ' ' + w.pal.toUpperCase();
+  document.getElementById('mpContador').textContent = 'Palabra ' + (mpIdx + 1) + ' de ' + palabrasMP.length;
+  document.getElementById('btnM').disabled = false;
+  document.getElementById('btnP').disabled = false;
+  document.getElementById('fb2').className = 'feedback';
+  setTimeout(() => decir(w.pal), 300);
+}
+
+function elegirMP(letra) {
+  if (mpIdx >= palabrasMP.length) return;
+  const w = palabrasMP[mpIdx];
+  document.getElementById('btnM').disabled = true;
+  document.getElementById('btnP').disabled = true;
+  const ok = letra === w.letra;
+  const fb = document.getElementById('fb2');
+  if (ok) {
+    fb.className = 'feedback bien';
+    fb.innerHTML = '🎉 ¡Sí! <strong>' + w.pal + '</strong> empieza por ' + letra + '. +1 ⭐';
+    sumarP(1); mpPuntos++; hechas.add(2); updateNav();
+    decir('¡Muy bien! ' + w.pal + ' empieza por ' + letra);
+  } else {
+    fb.className = 'feedback refuerzo';
+    fb.innerHTML = '💪 <strong>' + w.pal + '</strong> empieza por <strong>' + w.letra + '</strong>. ¡Di en voz alta el primer sonido!';
+    decir(w.pal + '. Empieza por ' + w.letra);
+  }
+  mpIdx++;
+  if (mpIdx < palabrasMP.length) setTimeout(() => renderMP(), 1800);
+  else setTimeout(() => {
+    fb.className = 'feedback bien';
+    fb.innerHTML = '🏆 ¡Completaste todas las palabras! Total: ' + mpPuntos + ' de ' + palabrasMP.length + ' ⭐';
+  }, 1800);
+}
+
+// ===== ACT 3: VOCALES =====
+const vocalesData = [
+  {pal:'ala', vocal:'A', emoji:'🪶'},
+  {pal:'elefante', vocal:'E', emoji:'🐘'},
+  {pal:'iglú', vocal:'I', emoji:'🏔️'},
+  {pal:'oso', vocal:'O', emoji:'🐻'},
+  {pal:'uva', vocal:'U', emoji:'🍇'},
+  {pal:'isla', vocal:'I', emoji:'🏝️'},
+];
+let vIdx = 0, vPuntos = 0;
+
+function renderVocal() {
+  if (vIdx >= vocalesData.length) return;
+  const v = vocalesData[vIdx];
+  document.getElementById('palabraTexto3').textContent = v.emoji + ' ' + v.pal.toUpperCase();
+  document.getElementById('vContador').textContent = 'Palabra ' + (vIdx + 1) + ' de ' + vocalesData.length;
+  document.getElementById('fb3').className = 'feedback';
+  document.querySelectorAll('#botonesVocales .btn-vocal').forEach(b => b.disabled = false);
+  setTimeout(() => decir(v.pal), 300);
+}
+
+function elegirVocal(vocal) {
+  if (vIdx >= vocalesData.length) return;
+  const v = vocalesData[vIdx];
+  document.querySelectorAll('#botonesVocales .btn-vocal').forEach(b => b.disabled = true);
+  const ok = vocal === v.vocal;
+  const fb = document.getElementById('fb3');
+  if (ok) {
+    fb.className = 'feedback bien';
+    fb.innerHTML = '🎉 ¡Correcto! <strong>' + v.pal + '</strong> empieza por <strong>' + vocal + '</strong>. +1 ⭐';
+    sumarP(1); vPuntos++; hechas.add(3); updateNav();
+    decir('¡Muy bien! ' + v.pal + ' empieza por ' + vocal);
+  } else {
+    fb.className = 'feedback refuerzo';
+    fb.innerHTML = '💪 <strong>' + v.pal + '</strong> empieza por <strong>' + v.vocal + '</strong>. ¡Escucha el primer sonido!';
+    decir(v.pal);
+  }
+  vIdx++;
+  if (vIdx < vocalesData.length) setTimeout(() => renderVocal(), 1800);
+  else setTimeout(() => {
+    fb.className = 'feedback bien';
+    fb.innerHTML = '🏆 ¡Todas las vocales cazadas! Total: ' + vPuntos + ' ⭐';
+  }, 1800);
+}
+
+// ===== ACT 4: LEÓN R =====
+const palabrasConR = [
+  {pal:'ratón', tieneR:true, emoji:'🐭'},
+  {pal:'rosa', tieneR:true, emoji:'🌹'},
+  {pal:'mesa', tieneR:false, emoji:'🪑'},
+  {pal:'rana', tieneR:true, emoji:'🐸'},
+  {pal:'pelota', tieneR:false, emoji:'⚽'},
+  {pal:'rey', tieneR:true, emoji:'👑'},
+  {pal:'pato', tieneR:false, emoji:'🦆'},
+  {pal:'reloj', tieneR:true, emoji:'⌚'},
+];
+let rugidoTimer = null, rugidoHecho = false;
+let seleccionadasR = new Set();
+
+function empezarRugido() {
+  const leon = document.getElementById('leonEmoji');
+  leon.classList.add('rugiendo');
+  decir('rrrr, rrrr, rrrr', {rate: 0.5, pitch: 0.8});
+  rugidoTimer = setTimeout(() => {
+    if (!rugidoHecho) {
+      rugidoHecho = true;
+      document.getElementById('rugidoFb').style.display = 'flex';
+      sumarP(2); hechas.add(4); updateNav();
+    }
+  }, 1500);
+}
+function pararRugido() {
+  clearTimeout(rugidoTimer);
+  document.getElementById('leonEmoji').classList.remove('rugiendo');
+}
+
+function initPalabrasR() {
+  seleccionadasR.clear();
+  const cont = document.getElementById('palabrasR');
+  cont.innerHTML = '';
+  palabrasConR.forEach((w, i) => {
+    const div = document.createElement('div');
+    div.style.cssText = 'display:flex;align-items:center;gap:8px;background:white;border:3px solid #E8D8FF;border-radius:14px;padding:10px 14px;cursor:pointer;transition:all 0.2s;user-select:none;';
+    div.innerHTML = '<span style="font-size:1.8rem;">' + w.emoji + '</span><span style="font-family:\'Baloo 2\',cursive;font-size:1.3rem;font-weight:800;">' + w.pal.toUpperCase() + '</span><button onclick="event.stopPropagation();decir(\'' + w.pal + '\')" style="margin-left:auto;background:none;border:none;font-size:1.1rem;cursor:pointer;">🔊</button>';
+    div.onclick = function() {
+      if (seleccionadasR.has(i)) {
+        seleccionadasR.delete(i);
+        this.style.background = 'white';
+        this.style.borderColor = '#E8D8FF';
+      } else {
+        seleccionadasR.add(i);
+        this.style.background = '#F5E8FF';
+        this.style.borderColor = 'var(--principal)';
+      }
+      document.getElementById('btnVerR').style.display = seleccionadasR.size > 0 ? 'block' : 'none';
+    };
+    cont.appendChild(div);
+  });
+}
+
+function verificarR() {
+  const correctas = new Set(palabrasConR.map((w,i) => w.tieneR ? i : -1).filter(i => i >= 0));
+  let bien = 0, total = correctas.size;
+  correctas.forEach(i => { if (seleccionadasR.has(i)) bien++; });
+  const sobrantes = [...seleccionadasR].filter(i => !correctas.has(i)).length;
+  const fb = document.getElementById('fb4');
+  if (bien === total && sobrantes === 0) {
+    fb.className = 'feedback bien';
+    fb.innerHTML = '🏆 ¡Perfecto! Encontraste todas las palabras con R. +' + total + ' ⭐';
+    sumarP(total); hechas.add(4); updateNav();
+    decir('¡Perfecto! Encontraste todas las palabras con R.');
+  } else {
+    fb.className = 'feedback refuerzo';
+    fb.innerHTML = '💪 Encontraste ' + bien + ' de ' + total + '. ¡Di cada palabra en voz alta y escucha la R!';
+    decir('Escucha bien. Las palabras con R son: ' + palabrasConR.filter(w => w.tieneR).map(w => w.pal).join(', '));
+  }
+}
+
+// ===== ACT 5: MEMORIA SONIDOS =====
+const paresM5 = [
+  {id:'m', emoji:'🪑', pal:'mesa', audio:'mesa'},
+  {id:'m', emoji:'🖐️', pal:'mano', audio:'mano'},
+  {id:'p', emoji:'🐶', pal:'perro', audio:'perro'},
+  {id:'p', emoji:'⚽', pal:'pelota', audio:'pelota'},
+  {id:'r', emoji:'🐸', pal:'rana', audio:'rana'},
+  {id:'r', emoji:'👑', pal:'rey', audio:'rey'},
+  {id:'a', emoji:'🪶', pal:'ala', audio:'ala'},
+  {id:'a', emoji:'🐘', pal:'elefante', audio:'elefante'},
+];
+let abierto5 = null, bloqueo5 = false, encontrados5 = 0;
+
+function iniciarMemoria5() {
+  encontrados5 = 0; abierto5 = null; bloqueo5 = false;
+  document.getElementById('fb5').className = 'feedback';
+  const cartas = paresM5.map(p => ({...p})).sort(() => Math.random() - 0.5);
+  const grid = document.getElementById('gridMemoria5'); grid.innerHTML = '';
+  cartas.forEach(c => {
+    const div = document.createElement('div'); div.className = 'tarjeta-mem';
+    div.dataset.id = c.id;
+    div.innerHTML = '<span class="cara-oculta" style="font-size:1.8rem;">❓</span><span class="cara-visible"><span style="font-size:1.4rem;">' + c.emoji + '</span><span style="font-size:0.72rem;margin-top:2px;">' + c.pal + '</span></span>';
+    div.onclick = () => { decir(c.audio); voltear5(div); };
+    grid.appendChild(div);
+  });
+}
+
+function voltear5(card) {
+  if (bloqueo5 || card.classList.contains('pareada') || card.classList.contains('volteada')) return;
+  card.classList.add('volteada');
+  if (!abierto5) { abierto5 = card; return; }
+  bloqueo5 = true;
+  const p1 = abierto5, p2 = card;
+  if (p1.dataset.id === p2.dataset.id && p1 !== p2) {
+    setTimeout(() => {
+      p1.classList.add('pareada'); p2.classList.add('pareada');
+      p1.classList.remove('volteada'); p2.classList.remove('volteada');
+      abierto5 = null; bloqueo5 = false; encontrados5++;
+      if (encontrados5 === 4) {
+        const fb = document.getElementById('fb5');
+        fb.className = 'feedback bien';
+        fb.innerHTML = '🎉 ¡Todos los pares encontrados! ¡Eres muy listo! +4 ⭐';
+        sumarP(4); hechas.add(5); updateNav();
+        decir('¡Genial! Encontraste todos los pares de sonidos.');
+      }
+    }, 400);
+  } else {
+    setTimeout(() => { p1.classList.remove('volteada'); p2.classList.remove('volteada'); abierto5 = null; bloqueo5 = false; }, 900);
+  }
+}
+
+// ===== ACT 6: ¿QUÉ DIBUJO ES? =====
+const rondasDibujo = [
+  {pal:'mariposa', emoji:'🦋', ok:0, ops:[{emoji:'🦋',lab:'mariposa'},{emoji:'🐟',lab:'pez'},{emoji:'🐻',lab:'oso'}]},
+  {pal:'pelota', emoji:'⚽', ok:1, ops:[{emoji:'🍎',lab:'manzana'},{emoji:'⚽',lab:'pelota'},{emoji:'🦁',lab:'león'}]},
+  {pal:'ratón', emoji:'🐭', ok:2, ops:[{emoji:'🌹',lab:'rosa'},{emoji:'🐸',lab:'rana'},{emoji:'🐭',lab:'ratón'}]},
+  {pal:'mano', emoji:'🖐️', ok:0, ops:[{emoji:'🖐️',lab:'mano'},{emoji:'🕊️',lab:'paloma'},{emoji:'👑',lab:'rey'}]},
+  {pal:'uva', emoji:'🍇', ok:1, ops:[{emoji:'🐘',lab:'elefante'},{emoji:'🍇',lab:'uva'},{emoji:'🪑',lab:'mesa'}]},
+  {pal:'papa', emoji:'👨', ok:2, ops:[{emoji:'🐶',lab:'perro'},{emoji:'⌚',lab:'reloj'},{emoji:'👨',lab:'papá'}]},
+  {pal:'rana', emoji:'🐸', ok:0, ops:[{emoji:'🐸',lab:'rana'},{emoji:'🍎',lab:'manzana'},{emoji:'🦋',lab:'mariposa'}]},
+];
+let r6Idx = 0;
+
+function renderRondaDibujo() {
+  if (r6Idx >= rondasDibujo.length) return;
+  const r = rondasDibujo[r6Idx];
+  document.getElementById('act6Ronda').textContent = 'Ronda ' + (r6Idx + 1) + ' de ' + rondasDibujo.length;
+  document.getElementById('fb6').className = 'feedback';
+  const cont = document.getElementById('visual6');
+  cont.innerHTML = '';
+  r.ops.forEach((op, i) => {
+    const div = document.createElement('div'); div.className = 'visual-item';
+    div.innerHTML = '<span class="icon">' + op.emoji + '</span><div class="label">' + op.lab + '</div>';
+    div.onclick = () => elegirDibujo(i, r.ok, r);
+    cont.appendChild(div);
+  });
+  setTimeout(() => decir(r.pal), 400);
+}
+
+function elegirDibujo(idx, okIdx, r) {
+  document.querySelectorAll('#visual6 .visual-item').forEach(v => v.style.pointerEvents = 'none');
+  const items = document.querySelectorAll('#visual6 .visual-item');
+  const fb = document.getElementById('fb6');
+  if (idx === okIdx) {
+    items[idx].classList.add('seleccionado');
+    fb.className = 'feedback bien'; fb.innerHTML = '🎉 ¡Correcto! Es la <strong>' + r.ops[okIdx].lab + '</strong>. +2 ⭐';
+    sumarP(2); hechas.add(6); updateNav();
+    decir('¡Muy bien! Es ' + r.pal);
+  } else {
+    items[idx].classList.add('incorrecto');
+    items[okIdx].classList.add('seleccionado');
+    fb.className = 'feedback refuerzo'; fb.innerHTML = '💪 Era la <strong>' + r.ops[okIdx].lab + '</strong>. ¡Escucha bien la palabra!';
+    decir('Era ' + r.pal);
+  }
+  r6Idx++;
+  if (r6Idx < rondasDibujo.length) setTimeout(() => renderRondaDibujo(), 1800);
+  else setTimeout(() => { fb.className = 'feedback bien'; fb.innerHTML = '🏆 ¡Todas las rondas completadas!'; }, 1800);
+}
+
+// ===== ACT 7: DETECTA R =====
+const rDetect = [
+  {pal:'ratón', tieneR:true, emoji:'🐭'},
+  {pal:'casa', tieneR:false, emoji:'🏠'},
+  {pal:'perro', tieneR:true, emoji:'🐶'},
+  {pal:'mesa', tieneR:false, emoji:'🪑'},
+  {pal:'tres', tieneR:true, emoji:'3️⃣'},
+  {pal:'sol', tieneR:false, emoji:'☀️'},
+  {pal:'flor', tieneR:true, emoji:'🌸'},
+  {pal:'pato', tieneR:false, emoji:'🦆'},
+];
+let r7Idx = 0, r7Puntos = 0;
+
+function renderR7() {
+  if (r7Idx >= rDetect.length) return;
+  const w = rDetect[r7Idx];
+  document.getElementById('palabraTexto7').textContent = w.emoji + ' ' + w.pal.toUpperCase();
+  document.getElementById('r7Contador').textContent = 'Palabra ' + (r7Idx + 1) + ' de ' + rDetect.length;
+  document.getElementById('fb7').className = 'feedback';
+  document.querySelectorAll('.btn-sino').forEach(b => b.disabled = false);
+  setTimeout(() => decir(w.pal), 300);
+}
+
+function elegirSiNo(respSi) {
+  if (r7Idx >= rDetect.length) return;
+  const w = rDetect[r7Idx];
+  document.querySelectorAll('.btn-sino').forEach(b => b.disabled = true);
+  const ok = respSi === w.tieneR;
+  const fb = document.getElementById('fb7');
+  if (ok) {
+    fb.className = 'feedback bien';
+    fb.innerHTML = '🎉 ¡Correcto! <strong>' + w.pal + '</strong> ' + (w.tieneR ? 'SÍ lleva R.' : 'NO lleva R.') + ' +1 ⭐';
+    sumarP(1); r7Puntos++; hechas.add(7); updateNav();
+    decir('¡Muy bien! ' + w.pal);
+  } else {
+    fb.className = 'feedback refuerzo';
+    fb.innerHTML = '💪 <strong>' + w.pal + '</strong> ' + (w.tieneR ? 'SÍ tiene R. ¡Escucha bien!' : 'NO tiene R. ¡Di la palabra despacio!');
+    decir(w.pal + '. ' + (w.tieneR ? 'Escucha la erre' : 'No hay erre'));
+  }
+  r7Idx++;
+  if (r7Idx < rDetect.length) setTimeout(() => renderR7(), 1800);
+  else setTimeout(() => { fb.className = 'feedback bien'; fb.innerHTML = '🏆 ¡Detective de la R completado! Total: ' + r7Puntos + ' ⭐'; }, 1800);
+}
+
+// ===== ACT 8: CONSTRUYE =====
+const construye = [
+  {final:'mamá', parteF:'má', opciones:['MA','PA'], ok:'MA', emoji:'👩'},
+  {final:'pelota', parteF:'lota', opciones:['ME','PE'], ok:'PE', emoji:'⚽'},
+  {final:'rana', parteF:'na', opciones:['RA','MA'], ok:'RA', emoji:'🐸'},
+  {final:'moto', parteF:'to', opciones:['PO','MO'], ok:'MO', emoji:'🏍️'},
+  {final:'rosa', parteF:'sa', opciones:['RO','PO'], ok:'RO', emoji:'🌹'},
+];
+let c8Idx = 0;
+
+function renderConstruye() {
+  if (c8Idx >= construye.length) return;
+  const c = construye[c8Idx];
+  document.getElementById('construyeHueco').textContent = '___';
+  document.getElementById('construyeFinal').textContent = c.parteF;
+  document.getElementById('construyeEmoji').textContent = c.emoji;
+  document.getElementById('construyeContador').textContent = 'Palabra ' + (c8Idx + 1) + ' de ' + construye.length;
+  document.getElementById('fb8').className = 'feedback';
+  const cont = document.getElementById('opcionesConstruye');
+  cont.innerHTML = '';
+  c.opciones.sort(() => Math.random() - 0.5).forEach(sil => {
+    const btn = document.createElement('button');
+    btn.className = 'btn-silaba';
+    btn.textContent = sil;
+    btn.onclick = () => { decir(sil.toLowerCase() + c.parteF); elegirSilaba(sil, c); };
+    cont.appendChild(btn);
+  });
+}
+
+function elegirSilaba(sil, c) {
+  document.querySelectorAll('#opcionesConstruye .btn-silaba').forEach(b => b.disabled = true);
+  const ok = sil === c.ok;
+  const fb = document.getElementById('fb8');
+  if (ok) {
+    document.getElementById('construyeHueco').textContent = sil;
+    fb.className = 'feedback bien';
+    fb.innerHTML = '🎉 ¡Correcto! La palabra es <strong>' + c.final.toUpperCase() + '</strong> ' + c.emoji + ' +2 ⭐';
+    sumarP(2); hechas.add(8); updateNav();
+    decir(c.final);
+  } else {
+    fb.className = 'feedback refuerzo';
+    fb.innerHTML = '💪 Era <strong>' + c.ok + '</strong>. La palabra es <strong>' + c.final.toUpperCase() + '</strong>. ¡Inténtalo de nuevo!';
+    decir(c.ok + c.parteF + '. ' + c.final);
+  }
+  c8Idx++;
+  if (c8Idx < construye.length) setTimeout(() => renderConstruye(), 1900);
+  else setTimeout(() => { fb.className = 'feedback bien'; fb.innerHTML = '🏆 ¡Todas las palabras construidas!'; }, 1900);
+}
+
+// ===== ACT 9: ECO VOCALES =====
+const vocalesArr = ['A','E','I','O','U'];
+let ecoSeq = [], ecoInput = [], ecoRonda = 0, ecoActivo = false, ecoTerminado = false;
+
+function iniciarEco() {
+  if (ecoTerminado) return;
+  ecoInput = [];
+  ecoActivo = false;
+  document.getElementById('ecoBtn').disabled = true;
+  document.querySelectorAll('.vocal-simon').forEach(b => b.style.pointerEvents = 'none');
+  ecoSeq.push(vocalesArr[Math.floor(Math.random() * 5)]);
+  document.getElementById('ecoEstado').textContent = '¡Escucha! Ronda ' + (ecoRonda + 1) + ': ' + ecoSeq.join(' - ');
+  document.getElementById('ecoRonda').textContent = 'Ronda ' + (ecoRonda + 1) + ' de 4';
+  reproducirEcoSeq(0);
+}
+
+function reproducirEcoSeq(i) {
+  if (i >= ecoSeq.length) {
+    setTimeout(() => {
+      document.getElementById('ecoEstado').textContent = '¡Ahora repite tú! Pulsa las vocales en orden.';
+      document.querySelectorAll('.vocal-simon').forEach(b => b.style.pointerEvents = '');
+      ecoActivo = true;
+    }, 500);
+    return;
+  }
+  const v = ecoSeq[i];
+  const btn = document.getElementById('vs-' + v);
+  btn.classList.add('highlight');
+  decir(v, {rate: 0.7});
+  setTimeout(() => {
+    btn.classList.remove('highlight');
+    setTimeout(() => reproducirEcoSeq(i + 1), 400);
+  }, 700);
+}
+
+function ecoClick(v) {
+  if (!ecoActivo) return;
+  const btn = document.getElementById('vs-' + v);
+  btn.classList.add('pulsada');
+  setTimeout(() => btn.classList.remove('pulsada'), 250);
+  ecoInput.push(v);
+  decir(v, {rate: 0.8});
+
+  const pos = ecoInput.length - 1;
+  if (ecoInput[pos] !== ecoSeq[pos]) {
+    ecoActivo = false;
+    document.querySelectorAll('.vocal-simon').forEach(b => b.style.pointerEvents = 'none');
+    const fb = document.getElementById('fb9');
+    fb.className = 'feedback refuerzo';
+    fb.innerHTML = '💪 ¡Casi! La secuencia era: <strong>' + ecoSeq.join(' - ') + '</strong>. ¡Inténtalo!';
+    ecoRonda++;
+    if (ecoRonda < 4) {
+      setTimeout(() => { fb.className = 'feedback'; document.getElementById('ecoBtn').disabled = false; document.getElementById('ecoEstado').textContent = 'Pulsa ▶️ Escuchar para continuar'; }, 1800);
+    } else {
+      setTimeout(() => finEco(), 1800);
+    }
+    return;
+  }
+  if (ecoInput.length === ecoSeq.length) {
+    ecoActivo = false;
+    document.querySelectorAll('.vocal-simon').forEach(b => b.style.pointerEvents = 'none');
+    const fb = document.getElementById('fb9');
+    fb.className = 'feedback bien';
+    fb.innerHTML = '🎉 ¡Ronda ' + (ecoRonda + 1) + ' completada! +3 ⭐';
+    sumarP(3); hechas.add(9); updateNav();
+    ecoRonda++;
+    if (ecoRonda < 4) {
+      setTimeout(() => { fb.className = 'feedback'; document.getElementById('ecoBtn').disabled = false; document.getElementById('ecoEstado').textContent = 'Pulsa ▶️ Escuchar para la siguiente ronda'; }, 1800);
+    } else {
+      setTimeout(() => finEco(), 1800);
+    }
+  }
+}
+
+function finEco() {
+  ecoTerminado = true;
+  const fb = document.getElementById('fb9');
+  fb.className = 'feedback bien';
+  fb.innerHTML = '🏆 ¡Eco de vocales completado! ¡Memoria increíble!';
+  document.getElementById('ecoEstado').textContent = '¡Completado! 🎉';
+  decir('¡Fantástico! Memoria de vocales completada.');
+}
+
+// ===== ACT 10: RETOS FINALES =====
+const retosF = [
+  {sonido:'M', etiqueta:'🟠 Sonido M', consigna:'Di una palabra que empiece por el sonido M (como mesa, mano, mamá…)', audio:'mmmm'},
+  {sonido:'P', etiqueta:'🔵 Sonido P', consigna:'Di una palabra que empiece por el sonido P (como pelota, perro, papá…)', audio:'pa, pa, pa'},
+  {sonido:'R', etiqueta:'🔴 Sonido R', consigna:'Di una palabra que empiece por el sonido R (como rana, ratón, rey…)', audio:'rrrr'},
+  {sonido:'vocal', etiqueta:'🌈 Una vocal', consigna:'Di una palabra que empiece por cualquier vocal: A, E, I, O, U', audio:'a, e, i, o, u'},
+  {sonido:'libre', etiqueta:'⭐ Tú eliges', consigna:'Di una palabra que tenga el sonido M, P o R en cualquier parte', audio:'muy bien'},
+];
+
+function initRetosFinales() {
+  const cont = document.getElementById('retosFinales');
+  cont.innerHTML = '';
+  retosF.forEach((r, i) => {
+    const div = document.createElement('div');
+    div.style.cssText = 'background:linear-gradient(135deg,#F5E8FF,#EEF4FF);border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;';
+    div.innerHTML = `
+      <div style="flex:1;min-width:160px;">
+        <div style="font-weight:900;font-size:0.92rem;color:var(--principal);margin-bottom:4px;">${r.etiqueta}</div>
+        <div style="font-weight:700;font-size:0.88rem;color:#555;">${r.consigna}</div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button onclick="decir('${r.audio}')" style="background:none;border:2px solid var(--principal);border-radius:50px;padding:6px 10px;cursor:pointer;font-size:0.9rem;font-weight:800;color:var(--principal);">🔊</button>
+        <button id="retoCk${i}" onclick="marcarReto(${i})" style="background:white;border:3px solid #E8D8FF;border-radius:50px;padding:7px 14px;cursor:pointer;font-size:0.88rem;font-weight:900;color:#aaa;">✓ Hecho</button>
+      </div>`;
+    cont.appendChild(div);
+  });
+}
+
+let retosHechos = 0;
+function marcarReto(i) {
+  const btn = document.getElementById('retoCk' + i);
+  if (btn.style.background === 'var(--verde)') return;
+  btn.style.background = 'var(--verde)';
+  btn.style.color = 'white';
+  btn.style.borderColor = 'var(--verde)';
+  retosHechos++;
+  sumarP(2); hechas.add(10); updateNav();
+  decir('¡Muy bien!');
+}
+
+function elegirEmocion(el, gId) {
+  document.getElementById(gId).querySelectorAll('.visual-item').forEach(v => v.classList.remove('seleccionado'));
+  el.classList.add('seleccionado');
+}
+
+function terminarSesion() {
+  sumarP(3); hechas.add(10);
+  mostrarFin();
+}
+
+// ===== NAVEGACIÓN =====
+function irA(n) {
+  document.querySelectorAll('.actividad').forEach(a => a.classList.remove('activa'));
+  document.getElementById('pantFin').style.display = 'none';
+  document.getElementById('act' + n).classList.add('activa');
+  actividadActual = n; updateNav();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ===== PUNTAJE =====
+function sumarP(n) { puntaje += n; document.getElementById('puntaje').textContent = puntaje; confetti(); }
+function updateNav() {
+  document.querySelectorAll('.mini-btn').forEach((b, i) => {
+    b.classList.remove('actual', 'hecha');
+    if (i + 1 === actividadActual) b.classList.add('actual');
+    else if (hechas.has(i + 1)) b.classList.add('hecha');
+  });
+  const pct = Math.min((actividadActual - 1) / TOTAL * 100, 100);
+  document.getElementById('barraProgreso').style.width = pct + '%';
+}
+
+// ===== FIN =====
+function mostrarFin() {
+  document.querySelectorAll('.actividad').forEach(a => a.classList.remove('activa'));
+  document.getElementById('barraProgreso').style.width = '100%';
+  document.getElementById('pantFin').style.display = 'block';
+  document.getElementById('puntajeFin').textContent = puntaje;
+  let t, s, e;
+  if (puntaje >= 45) { t = '¡ERES UN CAMPEÓN DE LOS SONIDOS! 🏆'; s = '¡Todos los sonidos aplaudieron tu trabajo!'; e = '⭐⭐⭐⭐⭐'; }
+  else if (puntaje >= 25) { t = '¡Lo lograste! 🎉'; s = '¡Muy buen trabajo con los sonidos!'; e = '⭐⭐⭐⭐'; }
+  else { t = '¡Lo intentaste! 💪'; s = '¡El esfuerzo es lo más importante! Sigue así.'; e = '⭐⭐⭐'; }
+  document.getElementById('tituloFin').textContent = t;
+  document.getElementById('subtituloFin').textContent = s;
+  document.getElementById('estrellasFin').textContent = e;
+  decir(t + ' ' + s);
+  for (let i = 0; i < 60; i++) setTimeout(() => confetti(), i * 45);
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function reiniciarSesion() {
+  puntaje = 0; actividadActual = 1; hechas.clear();
+  idxMov1 = 0; mpIdx = 0; mpPuntos = 0;
+  vIdx = 0; vPuntos = 0;
+  r6Idx = 0; r7Idx = 0; r7Puntos = 0;
+  c8Idx = 0;
+  ecoSeq = []; ecoInput = []; ecoRonda = 0; ecoActivo = false; ecoTerminado = false;
+  rugidoHecho = false; seleccionadasR.clear(); retosHechos = 0;
+  document.getElementById('puntaje').textContent = '0';
+  document.getElementById('barraProgreso').style.width = '0%';
+  document.getElementById('pantFin').style.display = 'none';
+  document.getElementById('finMov1').style.display = 'none';
+  document.getElementById('nav1').style.display = 'none';
+  document.getElementById('rugidoFb').style.display = 'none';
+  document.getElementById('btnVerR').style.display = 'none';
+  document.getElementById('fb4').className = 'feedback';
+  document.getElementById('ecoBtn').disabled = false;
+  document.getElementById('ecoEstado').textContent = 'Pulsa ▶️ Escuchar para empezar';
+  document.getElementById('ecoRonda').textContent = 'Ronda 1 de 4';
+  renderMov1(); renderMP(); renderVocal(); renderR7(); renderConstruye();
+  initPalabrasR(); iniciarMemoria5(); renderRondaDibujo(); initRetosFinales();
+  ['fb2','fb3','fb5','fb6','fb7','fb8','fb9'].forEach(id => { const el = document.getElementById(id); if(el) el.className = 'feedback'; });
+  document.querySelectorAll('.actividad').forEach(a => a.classList.remove('activa'));
+  document.getElementById('act1').classList.add('activa');
+  updateNav();
+}
+
+// ===== CONFETTI =====
+const cors = ['#9B59B6','#C77DFF','#00C9FF','#FFD93D','#FF6B9D','#6BCB77'];
+function confetti() {
+  const p = document.createElement('div'); p.className = 'confetti-particle';
+  p.style.left = Math.random() * 100 + 'vw'; p.style.top = '-20px';
+  p.style.background = cors[Math.floor(Math.random() * cors.length)];
+  p.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+  p.style.animationDuration = (1.5 + Math.random()) + 's';
+  p.style.animationDelay = Math.random() * 0.4 + 's';
+  document.body.appendChild(p); setTimeout(() => p.remove(), 3000);
+}
+
+// ===== INIT =====
+updateNav();
+renderMov1();
+renderMP();
+renderVocal();
+initPalabrasR();
+iniciarMemoria5();
+renderRondaDibujo();
+renderR7();
+renderConstruye();
+initRetosFinales();
+</script>
+</body>
+</html>
